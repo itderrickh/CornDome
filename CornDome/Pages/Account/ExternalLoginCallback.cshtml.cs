@@ -1,6 +1,7 @@
 using CornDome.Models;
 using CornDome.Models.Users;
 using CornDome.Repository.Users;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -56,7 +57,12 @@ namespace CornDome.Pages.Account
             }
 
             // If the user is found, sign them in
-            await signInManager.SignInAsync(user, isPersistent: false);
+            await signInManager.SignInAsync(user, new AuthenticationProperties
+            {
+                IsPersistent = true,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30),
+                AllowRefresh = true
+            });
             await userRepository.LoginSuccess(user);
 
             // Redirect the user to their return URL or default page
