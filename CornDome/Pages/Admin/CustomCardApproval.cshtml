@@ -54,9 +54,12 @@
                                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                                     <div>
                                         <h4 class="mb-1">@card.Name</h4>
-                                        <div class="text-muted">
-                                            @CardTypeConverter.ToString((CardTypeEnum)card.CardType) · @LandscapeConverter.ToString((LandscapeEnum)card.Landscape)
-                                        </div>
+                                        @if (card.Landscape.HasValue)
+                                        {
+                                            <div class="text-muted">
+                                                @CardTypeConverter.ToString((CardTypeEnum)card.CardType) · @LandscapeConverter.ToString((LandscapeEnum)card?.Landscape)
+                                            </div>
+                                        }
                                     </div>
 
                                     <span class="badge bg-secondary">

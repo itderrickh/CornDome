@@ -59,12 +59,13 @@
     function collectData() {
         const v = id => $(id).value.trim();
         const withAuthor = typeOf().fields.includes('author');
+        const withLandscape = typeOf().fields.includes("card_landscape")
         const authors = [withAuthor && v('cc-author') && `Author: ${v('cc-author')}`, v('cc-artist') && `Artist: ${v('cc-artist')}`].filter(Boolean).join('\n');
         return {
             card_name: v('cc-name'),
             card_cost: v('cc-cost'),
             card_type: `${landOf().name} ${typeOf().name}`,
-            card_landscape: landOf().id,
+            card_landscape: withLandscape ? landOf().id : null,
             card_cardtype: typeOf().id,
             card_ability: v('cc-ability'),
             card_author: v('cc-author'),
