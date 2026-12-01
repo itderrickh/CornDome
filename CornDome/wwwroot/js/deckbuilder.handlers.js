@@ -276,6 +276,72 @@ function setupRemoveClicks() {
     });
 }
 
+document.getElementById("importDeckButton").onclick = async function () {
+    const errorBox = document.getElementById('importApiError');
+
+    const token = document.querySelector(
+        'input[name="__RequestVerificationToken"]'
+    ).value;
+
+    const params = new URLSearchParams(window.location.search);
+    const deckId = params.get('id');
+
+    const visibility = parseInt(document.getElementById("importDeckVisibility").value, 10);
+    const description = document.getElementById("importDeckDescription").value;
+    const deckName = document.getElementById("importDeckName").value;
+    const deckContent = document.getElementById('importDeckText').value;
+
+    const response = await fetch('/api/Decks/import', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'RequestVerificationToken': token
+        },
+        body: JSON.stringify({
+            deckContent: deckContent,
+            deckName: deckName,
+            visibility: visibility,
+            description: description,
+            iconId: -1
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        const title = document.getElementById('importApiErrorTitle');
+        const list = document.getElementById('importApiErrorList');
+
+        title.textContent = result.title || 'Something went wrong';
+
+        list.innerHTML = '';
+
+        if (result.errors) {
+            for (const message of result.errors) {
+                const li = document.createElement('li');
+
+                const strong = document.createElement('strong');
+
+                li.appendChild(strong);
+                li.appendChild(document.createTextNode(message));
+
+                list.appendChild(li);
+            }
+        }
+
+        errorBox.classList.remove('d-none');
+    }
+    else {
+        alert(result.message);
+        const modalElement = document.getElementById('importModal');
+        const modal = bootstrap.Modal.getInstance(modalElement);
+
+        modal.hide();
+        errorBox.classList.add('d-none');
+        window.location.href = `/Deck?id=${result.deckId}`;
+    }
+}
+
 document.getElementById("saveDatabaseButton").onclick = async function () {
     const errorBox = document.getElementById('apiError');
 

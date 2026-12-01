@@ -2,6 +2,8 @@
 using CornDome.Models;
 using CornDome.Models.Main;
 using CornDome.Models.Users;
+using CornDome.Repository;
+using CornDome.Repository.Cards;
 using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -43,7 +45,7 @@ namespace CornDome.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
-    public class DecksController(UserManager<User> userManager, IDeckRepository deckRepository, ILogEntryRepository logEntryRepository) : AuthorizedBaseController(userManager)
+    public class DecksController(UserManager<User> userManager, IDeckRepository deckRepository, ILogEntryRepository logEntryRepository, ICardRepository cardRepository) : AuthorizedBaseController(userManager)
     {
         [HttpGet]
         [AllowAnonymous]
@@ -227,6 +229,89 @@ namespace CornDome.Controllers
                 });
             }
         }
+
+
+        [HttpPost("import")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ImportDeck([FromBody] SaveDeckRequest request)
+        {
+            var loggedInUser = await GetUser();
+
+            if (loggedInUser == null)
+                return Unauthorized();
+
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Invalid import data."
+                });
+
+            if (string.IsNullOrWhiteSpace(request.DeckContent))
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Deck cannot be empty."
+                });
+
+            // Retrieve cards for name matching.
+            var cards = cardRepository.GetAll();
+
+            var importResult = DeckImporter.Import(request.DeckContent, cards);
+
+            if (importResult.Errors.Any())
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Some cards could not be imported.",
+                    errors = importResult.Errors
+                });
+
+            if (string.IsNullOrWhiteSpace(importResult.DeckString))
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Unable to generate deck."
+                });
+
+            // Use the hero as the default deck icon.
+            var heroIdString = importResult.DeckString.Split(';')[0];
+
+            if (!int.TryParse(heroIdString, out int heroId))
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Invalid or missing hero."
+                });
+
+            var deckToSave = new Deck()
+            {
+                Created = DateTime.Now,
+                DeckString = importResult.DeckString,
+                DeckName = request.DeckName,
+                Description = request.Description,
+                IconCardId = heroId,
+                Modified = DateTime.Now,
+                UserId = loggedInUser.Id,
+                Visibility = request.Visibility
+            };
+            var success = deckRepository.AddDeck(deckToSave);
+
+            if (success)
+                return Ok(new
+                {
+                    success = true,
+                    message = "Deck imported successfully.",
+                    deckId = deckToSave.Id
+                });
+
+            return BadRequest(new
+            {
+                success = false,
+                message = "Deck did not import successfully."
+            });
+        }
+
 
         [HttpPost("{deckId}/like")]
         [ValidateAntiForgeryToken]
