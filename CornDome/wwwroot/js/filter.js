@@ -61,6 +61,9 @@ function filterDataset(elements) {
         if (filterFunctions.customCards) {
             actions.push(ele.dataset.custom === "True");
         }
+        else {
+            actions.push(ele.dataset.custom === "False");
+        }
 
         if (actions.every(v => v)) {
             ele.style.display = "inherit";
