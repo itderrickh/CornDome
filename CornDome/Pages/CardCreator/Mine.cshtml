@@ -48,6 +48,9 @@
                                     <h5 class="card-title mb-1">@card.Name</h5>
 
                                     <div class="mt-2">
+                                        <a asp-page="/CustomCard" asp-route-id="@card.Id">Link to card</a>
+                                    </div>
+                                    <div class="mt-2">
                                         @if (card.ApprovedBy == 0)
                                         {
                                             <span class="badge bg-danger">
@@ -90,7 +93,7 @@
                                     </option>
                                 </select>
                                 <div class="form-text">
-                                    Visibility changes do not bypass administrator approval.
+                                    Custom cards will only be visible on the Card Database if they are public and have received approval for public viewing. Unlisted cards will be visible only with the link provided.
                                 </div>
                             </div>
 
