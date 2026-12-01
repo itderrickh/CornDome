@@ -46,10 +46,10 @@ namespace CornDome.Helpers
                     var card = cardList.FirstOrDefault(x =>
                         x.Name.Equals(line, StringComparison.OrdinalIgnoreCase));
 
-                    if (card == null)
-                        result.Errors.Add($"Hero not found: {line}");
-                    else
+                    if (card != null)
                         hero = card.Id.ToString();
+                    else
+                        result.Errors.Add($"Hero not found: {line}");
 
                     continue;
                 }
@@ -70,7 +70,6 @@ namespace CornDome.Helpers
 
                 string name = parts[1].Trim();
 
-                // All sections now use the same card lookup.
                 var matchingCard = cardList.FirstOrDefault(x =>
                     x.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
@@ -81,13 +80,9 @@ namespace CornDome.Helpers
                 }
 
                 if (section == "landscapes")
-                {
                     landscapes.Add($"{matchingCard.Id}:{quantity}");
-                }
                 else
-                {
                     deckCards.Add($"{matchingCard.Id}:{quantity}");
-                }
             }
 
             result.DeckString = $"{hero};{string.Join(",", landscapes)};{string.Join(",", deckCards)}";

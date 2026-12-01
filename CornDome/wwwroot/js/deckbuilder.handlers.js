@@ -317,15 +317,18 @@ document.getElementById("importDeckButton").onclick = async function () {
         list.innerHTML = '';
 
         if (result.errors) {
-            for (const message of result.errors) {
-                const li = document.createElement('li');
+            for (const [field, messages] of Object.entries(result.errors)) {
+                for (const msg of messages) {
+                    const li = document.createElement('li');
 
-                const strong = document.createElement('strong');
+                    const strong = document.createElement('strong');
+                    strong.textContent = field + ': ';
 
-                li.appendChild(strong);
-                li.appendChild(document.createTextNode(message));
+                    li.appendChild(strong);
+                    li.appendChild(document.createTextNode(msg));
 
-                list.appendChild(li);
+                    list.appendChild(li);
+                }
             }
         }
 

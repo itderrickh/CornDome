@@ -264,7 +264,10 @@ namespace CornDome.Controllers
                 {
                     success = false,
                     message = "Some cards could not be imported.",
-                    errors = importResult.Errors
+                    errors = new Dictionary<string, IEnumerable<string>>
+                    {
+                        ["Card could not be found"] = importResult.Errors
+                    }
                 });
 
             if (string.IsNullOrWhiteSpace(importResult.DeckString))
@@ -274,15 +277,17 @@ namespace CornDome.Controllers
                     message = "Unable to generate deck."
                 });
 
-            // Use the hero as the default deck icon.
+            int heroId = -1;
             var heroIdString = importResult.DeckString.Split(';')[0];
 
-            if (!int.TryParse(heroIdString, out int heroId))
+            if (!string.IsNullOrWhiteSpace(heroIdString) && !int.TryParse(heroIdString, out heroId))
+            {
                 return BadRequest(new
                 {
                     success = false,
-                    message = "Invalid or missing hero."
+                    message = "Invalid hero."
                 });
+            }
 
             var deckToSave = new Deck()
             {
