@@ -6,6 +6,7 @@ using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 
@@ -42,7 +43,7 @@ namespace CornDome.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
-    public class DecksController(UserManager<User> userManager, IDeckRepository deckRepository) : AuthorizedBaseController(userManager)
+    public class DecksController(UserManager<User> userManager, IDeckRepository deckRepository, ILogEntryRepository logEntryRepository) : AuthorizedBaseController(userManager)
     {
         [HttpGet]
         [AllowAnonymous]
@@ -142,6 +143,7 @@ namespace CornDome.Controllers
                 });
             }
 
+            var whereDidIFail = "";
             var isSuccess = false;
             // This deck exists already
             if (request.DeckId.HasValue)
@@ -151,7 +153,13 @@ namespace CornDome.Controllers
                 if (deck != null && deck.UserId == loggedInUser.Id)
                 {
                     isSuccess = deckRepository.ChangeDeckSettings(deck.Id, request.Visibility, request.Description, request.IconId, request.DeckName);
+                    if (!isSuccess)
+                        whereDidIFail += "Changing deck settings;";
+
                     isSuccess = deckRepository.ChangeDeckValue(deck.Id, request.DeckContent);
+
+                    if (!isSuccess)
+                        whereDidIFail += "Changing deck value;";
                 }
                 // Someone elses deck
                 else if (deck != null && deck.UserId != loggedInUser.Id)
@@ -167,6 +175,9 @@ namespace CornDome.Controllers
                         UserId = loggedInUser.Id,
                         Visibility = request.Visibility
                     });
+
+                    if (!isSuccess)
+                        whereDidIFail += "Saving a deck from someone else;";
                 }
             }
             else
@@ -182,6 +193,9 @@ namespace CornDome.Controllers
                     UserId = loggedInUser.Id,
                     Visibility = request.Visibility
                 });
+
+                if (!isSuccess)
+                    whereDidIFail += "Saving my deck;";
             }
 
             if (isSuccess)
@@ -194,6 +208,18 @@ namespace CornDome.Controllers
             }
             else
             {
+                await logEntryRepository.InsertAsync(new LogEntry()
+                {
+                    QueryString = "",
+                    Method = "POST",
+                    Path = "api/Decks",
+                    RemoteIp = HttpContext.Connection.RemoteIpAddress.ToString(),
+                    Exception = $"{whereDidIFail} Body: {JsonConvert.SerializeObject(request)}",
+                    StatusCode = 400,
+                    UserName = loggedInUser.UserName,
+                    Timestamp = DateTime.Now,
+                    UserAgent = HttpContext?.Request?.Headers?.UserAgent
+                });
                 return BadRequest(new
                 {
                     success = false,
