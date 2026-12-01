@@ -81,7 +81,7 @@
                     class="card"
                     data-id="${card.Id}"
                     data-card="${data}">
-                            <img class="deck-card-image" alt="${card.Name}" style = "height: 100%;" src="${baseUrl}${card.GetOptimizedImage}" />
+                            <img class="deck-card-image" alt="${card.Name}" style = "height: 100%;" src="${card.Image}" />
                  </div>
             `;
     }

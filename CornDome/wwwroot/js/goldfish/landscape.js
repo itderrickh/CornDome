@@ -163,7 +163,7 @@
                         class="landscape-card ${floopClass}"
                         data-id="${card.Id}"
                         data-card="${data}">
-                                <img class="deck-card-image" alt="${card.Name}" style = "width: 100%;" src="${baseUrl}${card.GetOptimizedImage}" />
+                                <img class="deck-card-image" alt="${card.Name}" style = "width: 100%;" src="${card.Image}" />
                      </div>
                 `;
     }

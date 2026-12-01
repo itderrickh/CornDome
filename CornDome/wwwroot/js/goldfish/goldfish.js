@@ -302,13 +302,14 @@ function discardFromHand(target) {
 }
 
 function handCardTemplate(card) {
+    debugger;
     var data = encodeURIComponent(JSON.stringify(card));
     return `
                                 <div draggable="true"
                                     class="hand-card"
                                     data-id="${card.Id}"
                                     data-card="${data}">
-                                            <img class="deck-card-image w-100" alt="${card.Name}" src="${baseUrl}${card.GetOptimizedImage}" />
+                                            <img class="deck-card-image w-100" alt="${card.Name}" src="${card.Image}" />
                                     </div>
                             `;
 }

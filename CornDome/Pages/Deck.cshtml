@@ -228,6 +228,9 @@ else
                             <i class="bi bi-arrow-right" style="cursor: pointer;"></i> Deck Builder
                         </a>
                     </div>
+                    <div class="action-item">
+                        <a asp-page="Goldfish" asp-route-deck="@(Model.NonGZDeck)" asp-route-gzdeck="@(Model.GzDeck)" asp-route-id="@(Model.DeckId)" style="color: inherit; text-decoration: none;">🐟 Try It Out</a>
+                    </div>
                 </div>
             </div>
         </div>
