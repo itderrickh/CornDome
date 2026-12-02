@@ -44,6 +44,15 @@ namespace CornDome.Pages.Admin
 
                 adminAreas.Add(new AdminArea()
                 {
+                    Name = "Dweeble Management",
+                    Description = "Manage the Dweebles.",
+                    Icon = "bi-controller",
+                    Area = "/Admin/DweebleManagement",
+                    LinkText = "Manage Dweebles"
+                });
+
+                adminAreas.Add(new AdminArea()
+                {
                     Name = "Custom Card Approval",
                     Description = "Allow or deny custom cards to be displayed on Card Dweeb.",
                     Icon = "bi-shield-check",

@@ -1,0 +1,125 @@
+﻿@page
+@model CornDome.Pages.Admin.DweebleManagementModel
+@{
+    ViewData["Title"] = "Manage Dweebles";
+}
+
+<div class="container">
+    <h1>Manage Dweebles</h1>
+
+    <p>Total Dweebles: @Model.DailyCards.Count</p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="mb-3">
+        <form method="post" 
+              asp-page-handler="GenerateDweebles"
+              onsubmit="return confirm('Are you sure you want to generate a buttload of Dweebles? This action cannot be undone.');">
+            <button class="btn btn-danger">Generate a Buttload of Dweebles</button>
+        </form>
+    </div>
+
+    <div class="mb-3">
+        <input type="text"
+               id="dailyCardSearch"
+               class="form-control"
+               placeholder="Search by date, card name, or ID..." />
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Card</th>
+                    <th>Games</th>
+                    <th>Change</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model.DailyCards)
+                {
+                    var dailyCard = entry.DailyCard;
+                    var card = entry.Card;
+
+                    <tr class="daily-card-row">
+                        <td>
+                            @dailyCard.Date.ToString("MMMM dd, yyyy")
+                        </td>
+
+                        <td>
+                            <span>
+                                @card.Name
+                            </span>
+                        </td>
+
+                        <td>
+                            @dailyCard.Games.DistinctBy(x => x.PlayerKey).Count()
+                        </td>
+
+                        <td>
+                            <form method="post"
+                                  asp-page-handler="Edit"
+                                  class="d-flex align-items-center gap-2 mt-2">
+
+                                <input type="hidden"
+                                       name="Id"
+                                       value="@dailyCard.Id" />
+
+                                <input type="number"
+                                       name="CardId"
+                                       value="@dailyCard.CardId"
+                                       class="form-control"
+                                       style="max-width: 110px;"
+                                       min="1"
+                                       required />
+
+                                <button type="submit"
+                                        class="btn btn-primary btn-sm">
+                                    Save
+                                </button>
+                            </form>
+                        </td>
+
+                        <td>
+                            <a asp-page="/Card"
+                               asp-route-id="@dailyCard.CardId"
+                               class="btn btn-outline-secondary btn-sm">
+                                View Card
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("dailyCardSearch")
+            .addEventListener("input", function () {
+                const search = this.value.toLowerCase();
+
+                document.querySelectorAll(".daily-card-row")
+                    .forEach(row => {
+                        row.style.display = row.textContent
+                            .toLowerCase()
+                            .includes(search) ? "" : "none";
+                    });
+            });
+    </script>
+}

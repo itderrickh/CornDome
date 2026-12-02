@@ -16,6 +16,9 @@ namespace CornDome.Repository.Main
         Task<List<DailyCardGame>> GetAllTimeDweebles();
         Task<List<DailyCardGame>> GetMonthlyDweebles();
         Task MigrateGuestGame(DailyCardGame game, string newId);
+        Task GenerateNextDweebles();
+        Task<List<DailyCard>> GetAllDweebles();
+        Task UpdateDweebleAsync(int id, int cardId);
     }
 
     public class GameRepository(MainContext mainContext, CardDatabaseContext cardDatabaseContext) : IGameRepository
@@ -63,6 +66,19 @@ namespace CornDome.Repository.Main
             return game;
         }
 
+        public async Task UpdateDweebleAsync(int id, int cardId)
+        {
+            var dailyCard = await mainContext.DailyCards
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (dailyCard == null)
+                throw new KeyNotFoundException("Daily card not found.");
+
+            dailyCard.CardId = cardId;
+
+            await mainContext.SaveChangesAsync();
+        }
+
         public async Task<IList<DailyCardGame>> GetSuccessfulDweeblesToday()
         {
             var dailyCard = await GetTodayCardAsync();
@@ -93,6 +109,15 @@ namespace CornDome.Repository.Main
             return games;
         }
 
+        public async Task<List<DailyCard>> GetAllDweebles()
+        {
+            return await mainContext.DailyCards
+            .Include(x => x.Games)
+            .AsNoTracking()
+            .OrderBy(x => x.Date)
+            .ToListAsync();
+        }
+
         public async Task<List<DailyCardGame>> GetMonthlyDweebles()
         {
             var firstOfMonth = GetFirstOfMonth();
@@ -110,6 +135,40 @@ namespace CornDome.Repository.Main
             return games;
         }
 
+        public async Task GenerateNextDweebles()
+        {
+            var random = new Random();
+
+            var latest = await mainContext.DailyCards.OrderByDescending(x => x.Date).FirstAsync();
+            var latestDate = latest.Date;
+            // Only select official cards.
+            var eligibleCards = cardDatabaseContext.Cards
+                .Where(x => !x.IsCustomCard && x.TypeId != (int)CardTypeEnum.Landscape && x.TypeId != (int)CardTypeEnum.Hero)
+                .ToList();
+            var shuffledItems = eligibleCards.OrderBy(x => random.Next()).ToList();
+
+            var dateCounter = 1;
+            // Grab items one at a time
+            while (shuffledItems.Any())
+            {
+                var item = shuffledItems[0];
+                shuffledItems.RemoveAt(0);
+
+                var nextDate = latestDate.AddDays(dateCounter);
+                var dailyCard = new DailyCard
+                {
+                    Date = nextDate,
+                    CardId = item.Id
+                };
+
+                mainContext.DailyCards.Add(dailyCard);
+
+                dateCounter++;
+            }
+
+            await mainContext.SaveChangesAsync();
+        }
+
         public async Task<DailyCard> GetTodayCardAsync()
         {
             var today = GetToday();
@@ -122,7 +181,7 @@ namespace CornDome.Repository.Main
 
             // Only select official cards.
             var eligibleCards = cardDatabaseContext.Cards
-                .Where(x => !x.IsCustomCard && x.TypeId != (int)CardTypeEnum.Landscape);
+                .Where(x => !x.IsCustomCard && x.TypeId != (int)CardTypeEnum.Landscape && x.TypeId != (int)CardTypeEnum.Hero);
 
             var count = await eligibleCards.CountAsync();
 

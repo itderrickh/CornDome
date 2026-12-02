@@ -31,6 +31,7 @@ namespace CornDome.Repository.Cards
 
         Card GetCardOfTheDay(DateTime day);
         IQueryable<Card> DweebQuery(string query);
+        List<Card> GetCardsByIds(List<int> ids);
     }
 
     public class CardRepository(
@@ -397,6 +398,16 @@ namespace CornDome.Repository.Cards
             }
         }
 
+        public List<Card> GetCardsByIds(List<int> ids)
+        {
+            if (ids == null || ids.Count == 0)
+                return [];
+
+            return CardQuery()
+                .Where(x => ids.Contains(x.Id))
+                .ToList();
+        }
+
         #endregion
 
         #region Reference Data
@@ -408,6 +419,7 @@ namespace CornDome.Repository.Cards
                 .OrderBy(x => x.Id)
                 .ToList();
         }
+
 
         public List<CardType> GetAllCardTypes()
         {
