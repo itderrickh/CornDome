@@ -5,9 +5,9 @@
 }
 
 function deckToQuery(deck) {
-    var heroString = deck.hero != null ? parseInt(deck.hero) : "";
-    var landscapeString = packString(deck.landscapes.map((x) => parseInt(x)));
-    var cardString = packString(deck.cards.map((x) => parseInt(x)));
+    var heroString = deck.hero != null ? deck.hero : "";
+    var landscapeString = packString(deck.landscapes.map((x) => x));
+    var cardString = packString(deck.cards.map((x) => x));
     if (heroString || landscapeString || cardString) {
         var data = [heroString, landscapeString, cardString].join(';');
         return data;
