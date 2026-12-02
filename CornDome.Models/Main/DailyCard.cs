@@ -10,6 +10,7 @@ public class DailyCard
     public DateOnly Date { get; set; }
 
     public int CardId { get; set; }
+    public int NumberOfGuesses { get; set; }
 
     public ICollection<DailyCardGame> Games { get; set; } = [];
 }

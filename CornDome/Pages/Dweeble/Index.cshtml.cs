@@ -11,7 +11,7 @@ namespace CornDome.Pages.Dweeble
     [IgnoreAntiforgeryToken]
     public class IndexModel(IGameRepository gameRepository, ICardRepository cardRepository, ILogEntryRepository logRepository) : BasePageModel
     {
-        private const int MaxMistakes = 7;
+        public int MaxMistakes = 7;
         private string CheaterCheckCookie = "CardDweebCC";
         private string GuestCookie = "CardDweebDailyGuest";
 
@@ -113,6 +113,7 @@ namespace CornDome.Pages.Dweeble
         private async Task<DailyCardGame> GetGameAsync()
         {
             var dailyCard = await gameRepository.GetTodayCardAsync();
+            MaxMistakes = dailyCard.NumberOfGuesses;
 
             var playerKey = await GetPlayerKeyAsync();
 

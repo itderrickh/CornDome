@@ -18,7 +18,7 @@ namespace CornDome.Repository.Main
         Task MigrateGuestGame(DailyCardGame game, string newId);
         Task GenerateNextDweebles();
         Task<List<DailyCard>> GetAllDweebles();
-        Task UpdateDweebleAsync(int id, int cardId);
+        Task UpdateDweebleAsync(int id, int cardId, int numberOfGuesses);
     }
 
     public class GameRepository(MainContext mainContext, CardDatabaseContext cardDatabaseContext) : IGameRepository
@@ -66,15 +66,18 @@ namespace CornDome.Repository.Main
             return game;
         }
 
-        public async Task UpdateDweebleAsync(int id, int cardId)
+        public async Task UpdateDweebleAsync(int id, int cardId, int numberOfGuesses)
         {
-            var dailyCard = await mainContext.DailyCards
-                .FirstOrDefaultAsync(x => x.Id == id);
+            var dailyCard = await mainContext.DailyCards.FindAsync(id);
 
             if (dailyCard == null)
                 throw new KeyNotFoundException("Daily card not found.");
 
+            if (numberOfGuesses < 1)
+                throw new ArgumentException("Number of guesses must be at least 1.");
+
             dailyCard.CardId = cardId;
+            dailyCard.NumberOfGuesses = numberOfGuesses;
 
             await mainContext.SaveChangesAsync();
         }

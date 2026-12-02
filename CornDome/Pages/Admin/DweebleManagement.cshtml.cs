@@ -24,6 +24,8 @@ namespace CornDome.Pages.Admin
 
         [BindProperty]
         public int CardId { get; set; }
+        [BindProperty]
+        public int NumberOfGuesses { get; set; }
 
         public async Task<IActionResult> OnPostGenerateDweeblesAsync()
         {
@@ -41,7 +43,7 @@ namespace CornDome.Pages.Admin
         {
             try
             {
-                await gameRepository.UpdateDweebleAsync(Id, CardId);
+                await gameRepository.UpdateDweebleAsync(Id, CardId, NumberOfGuesses);
                 TempData["Success"] = "Daily card updated successfully.";
             }
             catch (Exception ex) when (ex is ArgumentException || ex is KeyNotFoundException)

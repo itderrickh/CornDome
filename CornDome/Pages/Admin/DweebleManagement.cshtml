@@ -44,7 +44,6 @@
                 <tr>
                     <th>Date</th>
                     <th>Card</th>
-                    <th>Games</th>
                     <th>Change</th>
                     <th>View</th>
                 </tr>
@@ -68,28 +67,35 @@
                         </td>
 
                         <td>
-                            @dailyCard.Games.DistinctBy(x => x.PlayerKey).Count()
-                        </td>
-
-                        <td>
                             <form method="post"
                                   asp-page-handler="Edit"
-                                  class="d-flex align-items-center gap-2 mt-2">
+                                  class="d-flex align-items-end gap-2">
 
-                                <input type="hidden"
-                                       name="Id"
-                                       value="@dailyCard.Id" />
+                                <input type="hidden" name="Id" value="@dailyCard.Id" />
 
-                                <input type="number"
-                                       name="CardId"
-                                       value="@dailyCard.CardId"
-                                       class="form-control"
-                                       style="max-width: 110px;"
-                                       min="1"
-                                       required />
+                                <div>
+                                    <label class="form-label mb-1">Card ID</label>
+                                    <input type="number"
+                                           name="CardId"
+                                           value="@dailyCard.CardId"
+                                           class="form-control"
+                                           style="max-width: 100px;"
+                                           min="1"
+                                           required />
+                                </div>
 
-                                <button type="submit"
-                                        class="btn btn-primary btn-sm">
+                                <div>
+                                    <label class="form-label mb-1">Guesses</label>
+                                    <input type="number"
+                                           name="NumberOfGuesses"
+                                           value="@dailyCard.NumberOfGuesses"
+                                           class="form-control"
+                                           style="max-width: 90px;"
+                                           min="1"
+                                           required />
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-sm">
                                     Save
                                 </button>
                             </form>

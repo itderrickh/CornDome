@@ -15,7 +15,7 @@ partial class MainContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261125182824_AddingCustomCards";
+    public override string LastMigrationId => "20261202021810_AllowingChangeToNumberOfGuesses";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -115,6 +115,10 @@ partial class MainContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("CardId");
 
+                b.HasIndex("ApprovedBy");
+
+                b.HasIndex("UserId");
+
                 b.ToTable("CustomCards");
             });
 
@@ -129,6 +133,9 @@ partial class MainContextModelSnapshot : ModelSnapshot
 
                 b.Property<DateOnly>("Date")
                     .HasColumnType("TEXT");
+
+                b.Property<int>("NumberOfGuesses")
+                    .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
 
@@ -591,6 +598,23 @@ partial class MainContextModelSnapshot : ModelSnapshot
                 b.HasOne("CornDome.Models.Users.User", "User")
                     .WithMany()
                     .HasForeignKey("UserId");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("CornDome.Models.Main.CustomCard", b =>
+            {
+                b.HasOne("CornDome.Models.Users.User", "Approver")
+                    .WithMany()
+                    .HasForeignKey("ApprovedBy");
+
+                b.HasOne("CornDome.Models.Users.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Approver");
 
                 b.Navigation("User");
             });
