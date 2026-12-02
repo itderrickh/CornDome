@@ -61,9 +61,10 @@
                         </td>
 
                         <td>
-                            <span>
+                            <span class="card-name" style="display: none;">
                                 @card.Name
                             </span>
+                            <a href="#" class="reveal-card-name">Reveal</a>
                         </td>
 
                         <td>
@@ -121,5 +122,16 @@
                             .includes(search) ? "" : "none";
                     });
             });
+
+        document.querySelectorAll(".reveal-card-name").forEach(link => {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                const name = this.previousElementSibling;
+
+                name.style.display = "inline";
+                this.style.display = "none";
+            });
+        });
     </script>
 }
