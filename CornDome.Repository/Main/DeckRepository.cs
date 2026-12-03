@@ -29,6 +29,7 @@ namespace CornDome.Repository.Main
                     .Include(x => x.DeckComments)
                         .ThenInclude(x => x.User)
                     .Include(x => x.DeckLikes)
+                    .AsSplitQuery()
                     .Where(x => x.Id == deckId)
                     .FirstOrDefault();
 
@@ -82,6 +83,7 @@ namespace CornDome.Repository.Main
                         .Include(x => x.DeckComments)
                         .Where(u => u.UserId == userId),
                     sort)
+                .AsSplitQuery()
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
@@ -131,6 +133,7 @@ namespace CornDome.Repository.Main
 
             var totalDecks = query.Count();
             var decks = ApplyDeckSort(query, sort)
+                .AsSplitQuery()
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();

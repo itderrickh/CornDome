@@ -49,7 +49,7 @@ namespace CornDome.Models.Main
                 Hero = new SerializedCard()
                 {
                     Count = 1,
-                    CardId = int.Parse(parts[0])
+                    CardId = parts[0]
                 };
             }
 
@@ -61,7 +61,7 @@ namespace CornDome.Models.Main
                     var pieces = landscape.Split(":");
                     Landscapes.Add(new SerializedCard()
                     {
-                        CardId = int.Parse(pieces[0]),
+                        CardId = pieces[0],
                         Count = int.Parse(pieces[1])
                     });
                 }
@@ -75,7 +75,7 @@ namespace CornDome.Models.Main
                     var pieces = card.Split(":");
                     Cards.Add(new SerializedCard()
                     {
-                        CardId = int.Parse(pieces[0]),
+                        CardId = pieces[0],
                         Count = int.Parse(pieces[1])
                     });
                 }
@@ -100,7 +100,7 @@ namespace CornDome.Models.Main
 
     public class SerializedCard
     {
-        public int CardId { get; set; }
+        public object CardId { get; set; }
         public int Count { get; set; }
     }
 }
