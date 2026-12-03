@@ -1,5 +1,6 @@
-﻿using CornDome.Common.Repository;
+﻿using CornDome.Api.Attributes;
 using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Main;
 using CornDome.Models.Users;
@@ -8,41 +9,10 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
-using CornDome.Api.Attributes;
-using CornDome.Api.Controllers;
 
-namespace CornDome.Controllers
+namespace CornDome.Api.Controllers
 {
-    public class SaveDeckRequest
-    {
-        [Required(ErrorMessage = "Deck cannot be empty")]
-        public required string DeckContent { get; set; }
-        [Required]
-        public DeckVisibility Visibility { get; set; }
-        [StringLength(400)]
-        public string Description { get; set; } = "";
-        [Required]
-        public int IconId { get; set; }
-        public int? DeckId { get; set; }
-        [Required]
-        [StringLength(100)]
-        public required string DeckName { get; set; }
-    }
-
-    public class ToggleLikeRequest
-    {
-        public int DeckId { get; set; }
-    }
-
-    public class AddDeckCommentRequest
-    {
-        [Required]
-        [StringLength(400, MinimumLength = 1)]
-        public required string CommentText { get; set; }
-    }
-
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]

@@ -1,12 +1,11 @@
 ﻿using CornDome.Api.Attributes;
-using CornDome.Api.Controllers;
 using CornDome.Common.Repository;
 using CornDome.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace CornDome.Controllers
+namespace CornDome.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

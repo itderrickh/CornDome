@@ -4,7 +4,7 @@ using CornDome.Models.Main;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace CornDome.Controllers
+namespace CornDome.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
