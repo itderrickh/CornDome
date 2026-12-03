@@ -172,10 +172,36 @@ namespace CornDome.Repository.Cards
             return true;
         }
 
-        public async Task AddDarklandsCardImage(DarklandsCardImage image)
+        public async Task<bool> AddDarklandsCardImage(DarklandsCardImage image)
         {
             context.DarklandsCardImages.Add(image);
-            await context.SaveChangesAsync();
+            return await context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<bool> UpdateDarklandsCardImage(int cardId, string newImagePath, int cardImageTypeId)
+        {
+            try
+            {
+                var cardImage = context.DarklandsCardImages
+                    .FirstOrDefault(x =>
+                        x.CardId == cardId &&
+                        x.CardImageTypeId == cardImageTypeId);
+
+                if (cardImage == null)
+                {
+                    return false;
+                }
+
+                var oldPath = cardImage.ImageUrl;
+                cardImage.ImageUrl = newImagePath;
+                context.SaveChanges();
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         public async Task DeleteDarklandsCardImages(int cardId)

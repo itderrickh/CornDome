@@ -190,7 +190,7 @@
                         <div class="mb-4">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <label class="form-label fw-semibold mb-0">Current Image</label>
-                                @if (Model.OldImageUrl != null)
+                                @if (Model.EditCard.GetRegularImage != null)
                                 {
                                     <span class="badge bg-success-subtle text-success">
                                         <i class="bi bi-check-circle me-1"></i>
@@ -206,9 +206,9 @@
                             </div>
 
                             <div class="darklands-image-preview">
-                                @if (Model.OldImageUrl != null)
+                                @if (Model.EditCard.GetRegularImage != null)
                                 {
-                                    <img src="@(Model.BaseUrl + Model.OldImageUrl)"
+                                    <img src="@(Model.BaseUrl + Model.EditCard.GetRegularImage)"
                                          alt="Current DarkLands card artwork" />
                                 }
                                 else

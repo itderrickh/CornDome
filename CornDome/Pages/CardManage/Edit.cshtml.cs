@@ -101,21 +101,23 @@ namespace CornDome.Pages.CardManage
 
         private async Task<bool> UpdateImages(Card card)
         {
-            var success = false;
+            var success = true;
             var newId = Guid.NewGuid();
-            await imageHandler.UploadImage(card, EditCard.Image);
+            await imageHandler.UploadImage(card.Name, EditCard.Image);
 
             var smallImagePath = await imageHandler.CreateResizedImage(EditCard.Image, CardImageTypeEnum.Small, newId);
             if (!string.IsNullOrEmpty(smallImagePath))
             {
-                success = cardRepository.UpdateCardImage(card.Id, smallImagePath, (int)CardImageTypeEnum.Small);
+                success = success && cardRepository.UpdateCardImage(card.Id, smallImagePath, (int)CardImageTypeEnum.Small);
             }
+            else { success = false; }
 
             var regularImagePath = await imageHandler.CreateResizedImage(EditCard.Image, CardImageTypeEnum.Regular, newId);
             if (!string.IsNullOrEmpty(regularImagePath))
             {
-                success = cardRepository.UpdateCardImage(card.Id, regularImagePath, (int)CardImageTypeEnum.Regular);
+                success = success && cardRepository.UpdateCardImage(card.Id, regularImagePath, (int)CardImageTypeEnum.Regular);
             }
+            else { success = false; }
 
             return success;
         }

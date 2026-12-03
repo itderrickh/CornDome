@@ -30,7 +30,8 @@ namespace CornDome.Common.Repository
         Task<DarklandsOverlord> EditDarklandsOverlord(DarklandsOverlord overlord);
         Task<bool> DeleteDarklandsOverlord(int id);
 
-        Task AddDarklandsCardImage(DarklandsCardImage image);
+        Task<bool> AddDarklandsCardImage(DarklandsCardImage image);
+        Task<bool> UpdateDarklandsCardImage(int cardId, string newImagePath, int cardImageTypeId);
         Task DeleteDarklandsCardImages(int cardId);
     }
 }

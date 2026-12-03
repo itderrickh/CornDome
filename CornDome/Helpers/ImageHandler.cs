@@ -6,7 +6,7 @@ namespace CornDome.Helpers
 {
     public class ImageHandler(CardDweebConfiguration config)
     {
-        public async Task<string> UploadImage(Card card, IFormFile upload)
+        public async Task<string> UploadImage(string cardName, IFormFile upload)
         {
             var uploadsFolder = config.AppData.UploadPath;
             if (!Directory.Exists(uploadsFolder))
@@ -18,7 +18,7 @@ namespace CornDome.Helpers
                 return null;
 
             // Save with a unique filename
-            var uniqueFileName = $"{card.Name.Replace(" ", "_")}{ext}";
+            var uniqueFileName = $"{cardName.Replace(" ", "_")}{ext}";
             var filePath = Path.Combine(uploadsFolder, uniqueFileName);
             using (var stream = new FileStream(filePath, FileMode.OpenOrCreate))
             {

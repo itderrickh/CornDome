@@ -15,5 +15,21 @@ namespace CornDome.Models.Cards
         public int? OverlordId { get; set; }
         public virtual DarklandsOverlord Overlord { get; set; }
         public virtual IList<DarklandsCardImage> Images { get; set; } = [];
+
+        public string GetSmallImage
+        {
+            get
+            {
+                return Images.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Small)?.ImageUrl ?? GetRegularImage;
+            }
+        }
+
+        public string GetRegularImage
+        {
+            get
+            {
+                return Images.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Regular)?.ImageUrl ?? "";
+            }
+        }
     }
 }

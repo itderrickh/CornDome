@@ -1,8 +1,10 @@
 using CornDome.Common;
 using CornDome.Common.Repository;
+using CornDome.Helpers;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
+using CornDome.Pages.CardManage;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SkiaSharp;
@@ -10,7 +12,7 @@ using SkiaSharp;
 namespace CornDome.Pages.Darklands
 {
     [Authorize(Policy = "cardManager")]
-    public class EditModel(IDarklandsCardRepository repository, ILogEntryRepository logEntryRepository, CardDweebConfiguration config) : BasePageModel
+    public class EditModel(IDarklandsCardRepository repository, ILogEntryRepository logEntryRepository, CardDweebConfiguration config, ImageHandler imageHandler) : BasePageModel
     {
         [BindProperty]
         public int CardId { get; set; }
@@ -36,7 +38,6 @@ namespace CornDome.Pages.Darklands
                 return NotFound();
 
             EditCard = card;
-            OldImageUrl = GetOriginalImage(card);
 
             await LoadOptions();
 
@@ -73,7 +74,7 @@ namespace CornDome.Pages.Darklands
                 // Only replace images when a new image was uploaded.
                 if (Image != null && Image.Length > 0)
                 {
-                    await ReplaceImages(existingCard);
+                    await UpdateImages(existingCard);
                 }
 
                 TempData["SuccessMessage"] = "Darklands card updated successfully.";
@@ -97,115 +98,31 @@ namespace CornDome.Pages.Darklands
             }
         }
 
-        private async Task ReplaceImages(DarklandsCard card)
+        private async Task<bool> UpdateImages(DarklandsCard card)
         {
-            var fileName = $"{card.Name.Replace(" ", "_")}{Path.GetExtension(Image!.FileName)}";
+            var success = true;
+            var addGuid = Guid.NewGuid();
 
-            Directory.CreateDirectory(config.AppData.UploadPath);
-
-            var uploadPath = Path.Combine(config.AppData.UploadPath, fileName);
-
-            await using (var stream = System.IO.File.Create(uploadPath))
-            {
-                await Image.CopyToAsync(stream);
-            }
-
-            // Remove the existing image records before adding replacements.
-            await repository.DeleteDarklandsCardImages(card.Id);
-
-            // Original image.
-            await repository.AddDarklandsCardImage(new DarklandsCardImage
-            {
-                CardId = card.Id,
-                CardImageTypeId = 2,
-                ImageUrl = $"upload/{fileName}"
-            });
+            // Save the original uploaded image.
+            await imageHandler.UploadImage(card.Name, Image);
 
             // Small image.
-            var smallImagePath = await CreateSmallImage(
-                card.Name, Image, 227, 320, "small");
-
-            await repository.AddDarklandsCardImage(new DarklandsCardImage
+            var smallImagePath = await imageHandler.CreateResizedImage(Image, CardImageTypeEnum.Small, addGuid);
+            if (!string.IsNullOrEmpty(smallImagePath))
             {
-                CardId = card.Id,
-                CardImageTypeId = 1,
-                ImageUrl = smallImagePath
-            });
+                success = success && await repository.UpdateDarklandsCardImage(card.Id, smallImagePath, (int)CardImageTypeEnum.Small);
+            }
+            else { success = false; }
 
             // Medium image.
-            var mediumImagePath = await CreateSmallImage(
-                card.Name, Image, 600, 850, "medium");
-
-            await repository.AddDarklandsCardImage(new DarklandsCardImage
+            var mediumImagePath = await imageHandler.CreateResizedImage(Image, CardImageTypeEnum.Regular, addGuid);
+            if (!string.IsNullOrEmpty(mediumImagePath))
             {
-                CardId = card.Id,
-                CardImageTypeId = 4,
-                ImageUrl = mediumImagePath
-            });
-        }
-
-        private async Task<string> CreateSmallImage(
-            string cardName,
-            IFormFile file,
-            int maxWidth,
-            int maxHeight,
-            string size)
-        {
-            if (file.Length == 0)
-                throw new ArgumentException("File is empty.");
-
-            var outputFolder = Path.Combine(
-                config.AppData.ImagePath,
-                "generated",
-                size);
-
-            Directory.CreateDirectory(outputFolder);
-
-            await using var inputStream = file.OpenReadStream();
-            using var bitmap = SKBitmap.Decode(inputStream);
-
-            if (bitmap == null)
-                throw new ArgumentException("Invalid or unsupported image.");
-
-            var scale = Math.Min(
-                (double)maxWidth / bitmap.Width,
-                (double)maxHeight / bitmap.Height);
-
-            scale = Math.Min(scale, 1.0);
-
-            var width = Math.Max(1, (int)Math.Round(bitmap.Width * scale));
-            var height = Math.Max(1, (int)Math.Round(bitmap.Height * scale));
-
-            using var resized = bitmap.Resize(
-                new SKImageInfo(width, height),
-                new SKSamplingOptions(
-                    SKFilterMode.Linear,
-                    SKMipmapMode.None))
-                ?? throw new InvalidOperationException("Image resize failed.");
-
-            using var image = SKImage.FromBitmap(resized);
-            using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
-
-            var uniqueFileName = $"{cardName.Replace(" ", "_")}.png";
-            var filePath = Path.Combine(outputFolder, uniqueFileName);
-
-            await using (var outputStream = new FileStream(
-                filePath,
-                FileMode.Create,
-                FileAccess.Write,
-                FileShare.None))
-            {
-                encoded.SaveTo(outputStream);
+                success = success && await repository.UpdateDarklandsCardImage(card.Id, mediumImagePath, (int)CardImageTypeEnum.Regular);
             }
+            else { success = false; }
 
-            return $"generated/{size}/{uniqueFileName}";
-        }
-
-        private string GetOriginalImage(DarklandsCard card)
-        {
-            return card.Images?
-                .FirstOrDefault(x => x.CardImageTypeId == 2)?.ImageUrl
-                ?? card.Images?.FirstOrDefault()?.ImageUrl;
+            return success;
         }
 
         private async Task LoadOptions()
@@ -218,10 +135,7 @@ namespace CornDome.Pages.Darklands
         {
             var card = await repository.GetDarklandsCard(CardId);
 
-            if (card != null)
-            {
-                OldImageUrl = GetOriginalImage(card);
-            }
+            EditCard = card;
 
             await LoadOptions();
         }

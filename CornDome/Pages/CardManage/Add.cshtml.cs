@@ -62,7 +62,7 @@ namespace CornDome.Pages.CardManage
             }
 
             // Save the base image
-            await imageHandler.UploadImage(addedCard, AddCard.Image);
+            await imageHandler.UploadImage(addedCard.Name, AddCard.Image);
 
             var newId = Guid.NewGuid();
 
