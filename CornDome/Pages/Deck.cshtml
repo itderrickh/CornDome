@@ -476,7 +476,7 @@ else
                                 allDeckCards.AddRange(Model.QueryDeck.Cards);
                                 allDeckCards.AddRange(Model.QueryDeck.Landscapes);
                             }
-                            @foreach (var card in allDeckCards.Where(x => x != null && !x.IsCustomCard).Distinct())
+                            @foreach (var card in allDeckCards.Where(x => x != null && !x.IsCustomCard).DistinctBy(x => x.Id))
                             {
                                 <option value="@card.Id" selected="@(Model.IconCard.ToString() == card.Id)">
                                     @card.Name
