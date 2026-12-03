@@ -44,7 +44,7 @@ namespace CornDome.Models
             Defense = card.Defense;
             CardSets = card.CardSets;
 
-            var cardImage = card.GetOptimizedImage;
+            var cardImage = card.GetRegularImage;
             Image = cardImage;
         }
 
@@ -61,14 +61,10 @@ namespace CornDome.Models
             Defense = card.Defense;
             CardSets = card.CardSets;
 
-            var cardImage = card.GetOptimizedImage;
+            var cardImage = card.GetRegularImage;
 
-            if (size == CardImageTypeEnum.XSmall)
-                cardImage = card.GetExtraSmallImage;
-            else if (size == CardImageTypeEnum.Small)
+            if (size == CardImageTypeEnum.Small)
                 cardImage = card.GetSmallImage;
-            else if (size == CardImageTypeEnum.Large)
-                cardImage = card.GetLargeImage;
             Image = cardImage;
         }
 

@@ -23,61 +23,20 @@ namespace CornDome.Models.Cards
         public CardType CardType { get; set; }
         public Landscape Landscape { get; set; }
 
-        public string GetExtraSmallImage
-        {
-            get
-            {
-                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.XSmall)?.ImageUrl ?? GetSmallImage;
-            }
-        }
-
         public string GetSmallImage
         {
             get
             {
-                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Small)?.ImageUrl ?? GetLargeImage;
+                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Small)?.ImageUrl ?? GetRegularImage;
             }
         }
 
-        public string GetLargeImage
+        public string GetRegularImage
         {
             get
             {
-                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Large)?.ImageUrl ?? "";
-            }
-        }
-
-        public string GetOptimizedImage
-        {
-            get
-            {
-                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Optimized)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Regular)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Large)?.ImageUrl
+                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Regular)?.ImageUrl
                     ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Small)?.ImageUrl ?? "";
-            }
-        }
-
-        public string GetLargestImage
-        {
-            get
-            {
-                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Large)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Optimized)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Regular)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Small)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.XSmall)?.ImageUrl ?? "";
-            }
-        }
-
-        public string GetSmallestImage
-        {
-            get
-            {
-                return CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.XSmall)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Small)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Regular)?.ImageUrl
-                    ?? CardImages.FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Large)?.ImageUrl ?? "";
             }
         }
     }

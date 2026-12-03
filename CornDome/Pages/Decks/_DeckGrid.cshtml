@@ -8,7 +8,7 @@
         var iconImageUrl = "";
         if (iconCard != null)
         {
-            iconImageUrl = Model.BaseUrl + string.Join("/", iconCard.GetOptimizedImage.Split('/').Select(Uri.EscapeDataString));
+            iconImageUrl = Model.BaseUrl + iconCard.GetRegularImage;
         }
         else
         {

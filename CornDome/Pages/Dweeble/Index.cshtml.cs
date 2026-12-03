@@ -311,7 +311,7 @@ namespace CornDome.Pages.Dweeble
                 nameComplete,
                 isComplete = game.IsComplete,
                 won = game.IsComplete && game.Won,
-                cardImage = game.IsComplete ? (BaseUrl + card.GetOptimizedImage) : "",
+                cardImage = game.IsComplete ? (BaseUrl + card.GetRegularImage) : "",
                 landscape = attributes.Contains("landscape") || revealed
                     ? card.Landscape?.Value ?? "None"
                     : null,
