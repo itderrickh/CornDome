@@ -230,10 +230,7 @@ namespace CornDome.Repository.Cards
 
         #region Card Images
 
-        public bool UpdateCardImage(
-            int cardId,
-            string newImagePath,
-            int cardImageTypeId)
+        public bool UpdateCardImage(int cardId, string newImagePath, int cardImageTypeId)
         {
             try
             {

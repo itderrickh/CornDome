@@ -1,21 +1,19 @@
+using CornDome.Helpers;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Repository.Cards;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SkiaSharp;
 
 namespace CornDome.Pages.CardManage
 {
     [Authorize(Policy = "cardManager")]
-    public class EditModel(ICardRepository cardRepository, Config config) : BasePageModel
+    public class EditModel(ICardRepository cardRepository, ImageHandler imageHandler) : BasePageModel
     {
         [BindProperty(Name = "id", SupportsGet = true)]
         public int CardId { get; set; }
         [BindProperty]
         public EditCard EditCard { get; set; }
-        [BindProperty]
-        public ImageUpload RevisionImageUpload { get; set; }
         public List<CardSet> AllSets { get; set; }
         [BindProperty]
         public string SetIds { get; set; }
@@ -37,7 +35,7 @@ namespace CornDome.Pages.CardManage
                 Id = cardFound.Id,
                 Rulings = cardFound.Rulings,
                 CardSets = [.. cardFound.CardSets],
-                ImageUrl = cardFound.GetOptimizedImage
+                ImageUrl = cardFound.GetRegularImage
             };
         }
 
@@ -45,48 +43,6 @@ namespace CornDome.Pages.CardManage
         {
             var isSuccess = false;
             var card = cardRepository.GetCard(CardId);
-
-            var imageToUpload = RevisionImageUpload;
-            if (imageToUpload.File != null)
-            {
-                var isEverythingGoingWell = false;
-
-                string updatedString = await UploadImage(card, imageToUpload);
-                if (!string.IsNullOrEmpty(updatedString))
-                {
-                    isEverythingGoingWell = cardRepository.UpdateCardImage(card.Id, updatedString, 2);
-                }
-
-                // Add a small image if we updated successfully
-                if (isEverythingGoingWell)
-                {
-                    var smallImagePath = await CreateSmallImage(card, imageToUpload.File, 227, 320, "small");
-                    if (!string.IsNullOrEmpty(smallImagePath))
-                    {
-                        CardImage smallImage = new()
-                        {
-                            CardImageTypeId = (int)CardImageTypeEnum.Small,
-                            ImageUrl = smallImagePath
-                        };
-                        isEverythingGoingWell = cardRepository.UpdateCardImage(card.Id, smallImagePath, 1);
-                    }
-                }
-
-                // Add a optimized image if we updated successfully
-                if (isEverythingGoingWell)
-                {
-                    var optimizedImagePath = await CreateSmallImage(card, imageToUpload.File, 600, 850, "medium");
-                    if (optimizedImagePath != null)
-                    {
-                        var cardImageOptimized = new CardImage()
-                        {
-                            CardImageTypeId = 4,
-                            ImageUrl = optimizedImagePath
-                        };
-                        isEverythingGoingWell = cardRepository.UpdateCardImage(card.Id, optimizedImagePath, 4);
-                    }
-                }
-            }
 
             if (card != null && card.Id == CardId)
             {
@@ -114,10 +70,18 @@ namespace CornDome.Pages.CardManage
                 isSuccess = cardRepository.UpdateCard(card);
             }
 
-            if (isSuccess)
-                TempData["SuccessMessage"] = "Card saved successfully.";
-            else
+            if (!isSuccess)
+            {
                 TempData["ErrorMessage"] = "There was an issue saving the card.";
+                return Page();
+            }
+
+            var imageUpdateSuccess = EditCard.Image == null || await UpdateImages(card);
+            if (!imageUpdateSuccess)
+            {
+                TempData["ErrorMessage"] = "There was an issue saving the card images.";
+                return Page();
+            }
 
             EditCard = new EditCard()
             {
@@ -130,95 +94,34 @@ namespace CornDome.Pages.CardManage
                 Attack = card.Attack,
                 Defense = card.Defense,
                 Id = card.Id,
-                ImageUrl = card.GetOptimizedImage,
+                ImageUrl = card.GetRegularImage,
                 Rulings = card.Rulings,
                 CardSets = [.. card.CardSets]
             };
+
             return RedirectToPage(new { id = CardId });
         }
 
-        private async Task<string> CreateSmallImage(Card cardRevision, IFormFile file, int maxWidth, int maxHeight, string size)
+        private async Task<bool> UpdateImages(Card card)
         {
-            if (file == null || file.Length == 0)
-                throw new ArgumentException("File is empty or null");
+            var success = false;
+            var newId = Guid.NewGuid();
+            await imageHandler.UploadImage(card, EditCard.Image);
 
-            if (maxWidth <= 0 || maxHeight <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(maxWidth), "Image dimensions must be positive.");
-
-            var uploadsFolder = config.AppData.ImagePath;
-            var outputFolder = Path.Combine(
-                uploadsFolder, "generated", size);
-
-            Directory.CreateDirectory(outputFolder);
-
-            await using var inputStream = file.OpenReadStream();
-            using var bitmap = SKBitmap.Decode(inputStream);
-
-            if (bitmap == null)
-                throw new ArgumentException("Invalid or unsupported image.");
-
-            // Calculate dimensions while preserving the aspect ratio.
-            var scale = Math.Min(
-                (double)maxWidth / bitmap.Width,
-                (double)maxHeight / bitmap.Height);
-
-            // Don't enlarge images that are already smaller.
-            scale = Math.Min(scale, 1.0);
-
-            var width = Math.Max(1, (int)Math.Round(bitmap.Width * scale));
-            var height = Math.Max(1, (int)Math.Round(bitmap.Height * scale));
-
-            using var resized = bitmap.Resize(
-                new SKImageInfo(width, height),
-                new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None))
-                ?? throw new InvalidOperationException("Image resize failed.");
-
-            using var image = SKImage.FromBitmap(resized);
-            using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
-
-            var uniqueFileName =
-                $"{cardRevision.Name.Replace(" ", "_")}.png";
-
-            var filePath = Path.Combine(outputFolder, uniqueFileName);
-
-            await using (var outputStream = new FileStream(
-                filePath, FileMode.Create, FileAccess.Write, FileShare.None))
+            var smallImagePath = await imageHandler.CreateResizedImage(EditCard.Image, CardImageTypeEnum.Small, newId);
+            if (!string.IsNullOrEmpty(smallImagePath))
             {
-                encoded.SaveTo(outputStream);
+                success = cardRepository.UpdateCardImage(card.Id, smallImagePath, (int)CardImageTypeEnum.Small);
             }
 
-            return $"generated/{size}/{uniqueFileName}";
-        }
-
-        private async Task<string> UploadImage(Card cardRevision, ImageUpload upload)
-        {
-            var uploadsFolder = config.AppData.UploadPath;
-            if (!Directory.Exists(uploadsFolder))
-                Directory.CreateDirectory(uploadsFolder);
-
-            var ext = Path.GetExtension(upload.File.FileName).ToLowerInvariant();
-            var permittedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
-            if (!permittedExtensions.Contains(ext))
-                return null;
-
-            // Save with a unique filename
-            var uniqueFileName = $"{cardRevision.Name.Replace(" ", "_")}{ext}";
-            var filePath = Path.Combine(uploadsFolder, uniqueFileName);
-            using (var stream = new FileStream(filePath, FileMode.OpenOrCreate))
+            var regularImagePath = await imageHandler.CreateResizedImage(EditCard.Image, CardImageTypeEnum.Regular, newId);
+            if (!string.IsNullOrEmpty(regularImagePath))
             {
-                await upload.File.CopyToAsync(stream);
+                success = cardRepository.UpdateCardImage(card.Id, regularImagePath, (int)CardImageTypeEnum.Regular);
             }
 
-            var outputFileName = $"upload/{uniqueFileName}";
-
-            return outputFileName;
+            return success;
         }
-    }
-
-    public class ImageUpload
-    {
-        public IFormFile File { get; set; }
     }
 
     public class EditCard

@@ -49,6 +49,7 @@ namespace CornDome
             services.AddScoped<UserRoleHelper>();
             services.AddScoped<AppConstants>();
             services.AddSingleton<IconHelper>();
+            services.AddScoped<ImageHandler>();
         }
 
         public static void AddDbContext(WebApplicationBuilder builder, IServiceCollection services)

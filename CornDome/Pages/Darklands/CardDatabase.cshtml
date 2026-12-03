@@ -92,7 +92,7 @@
         @foreach (var card in Model.Cards.OrderBy(x => x.Name))
         {
             var image = card.Images?
-                .FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Optimized)
+                .FirstOrDefault(x => x.CardImageTypeId == (int)CardImageTypeEnum.Regular)
                 ?? card.Images?.FirstOrDefault();
 
             <a asp-page="/Darklands/Card" asp-route-id="@card.Id" class="card-element">

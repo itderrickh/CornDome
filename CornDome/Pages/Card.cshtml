@@ -28,7 +28,7 @@ else
                 decoding="async"
                 fetchpriority="high"
                 alt="@selectedRevision.Name"
-                src="@(Model.BaseUrl + selectedRevision.GetOptimizedImage)" />
+                src="@(Model.BaseUrl + selectedRevision.GetRegularImage)" />
         </div>
         <div class="w-50 p-4">
             @if (Model.QueryCard.IsCustomCard)

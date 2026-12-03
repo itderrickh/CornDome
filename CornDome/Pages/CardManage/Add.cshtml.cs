@@ -1,21 +1,25 @@
+using CornDome.Helpers;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
+using CornDome.Models.Users;
 using CornDome.Repository.Cards;
 using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using SkiaSharp;
 
 namespace CornDome.Pages.CardManage
 {
     [Authorize(Policy = "cardManager")]
-    public class AddModel(ICardRepository cardRepository, ILogEntryRepository logEntryRepository, Config config) : BasePageModel
+    public class AddModel(ICardRepository cardRepository, ILogEntryRepository logEntryRepository, ImageHandler imageHandler) : BasePageModel
     {
         [BindProperty]
         public AddCard AddCard { get; set; } = new();
 
         public List<CardSet> AllSets { get; set; }
+        public User LoggedInUser { get; set; }
 
         public void OnGet()
         {
@@ -29,7 +33,7 @@ namespace CornDome.Pages.CardManage
                 return Page();
             }
 
-            var loggedInUser = await GetUser();
+            LoggedInUser = await GetUser();
 
             var setIds = AddCard.SetIds?.Split(',').Select(int.Parse).ToArray();
             var sets = cardRepository.GetSetsByIds(setIds);
@@ -45,135 +49,95 @@ namespace CornDome.Pages.CardManage
                 Name = AddCard.Name
             };
 
-
-            using (var stream = System.IO.File.Create($"{config.AppData.UploadPath}/{AddCard.Name.Replace(" ", "_")}{Path.GetExtension(AddCard.Image.FileName)}"))
-            {
-                await AddCard.Image.CopyToAsync(stream);
-            }
-
             var addedCard = cardRepository.AddCard(card);
-            
-            if (addedCard != null)
-            {
-                var cardImage = new CardImage()
-                {
-                    CardImageTypeId = 2,
-                    ImageUrl = $"upload/{AddCard.Name.Replace(" ", "_")}{Path.GetExtension(AddCard.Image.FileName)}",
-                    CardId = addedCard.Id
-                };
-                cardRepository.AddCardImage(cardImage);
-            }
-            else
-            {
+            if (addedCard == null)
+            { 
                 await logEntryRepository.InsertAsync(new LogEntry()
                 {
                     Timestamp = DateTime.Now,
-                    Exception = $"Error inserting card {AddCard?.Name}",
+                    Exception = $"Error inserting card {AddCard?.Name} {JsonConvert.SerializeObject(card)}",
                     Method = "OnPost",
-                    UserName = loggedInUser?.UserName
+                    UserName = LoggedInUser?.UserName
                 });
+
+                TempData["Error Message"] = "Error creating card";
+                return Page();
             }
 
-            var smallImagePath = await CreateSmallImage(card, AddCard.Image, 227, 320, "small");
-            if (smallImagePath != null && addedCard != null)
+            // Save the base image
+            await imageHandler.UploadImage(addedCard, AddCard.Image);
+
+            var newId = Guid.NewGuid();
+
+            var addedSmallSuccess = await CreateSmallImage(card, AddCard.Image, newId);
+            if (!addedSmallSuccess)
             {
-                var cardImageSmall = new CardImage()
-                {
-                    CardImageTypeId = 1,
-                    ImageUrl = smallImagePath,
-                    CardId = addedCard.Id
-                };
-                cardRepository.AddCardImage(cardImageSmall);
-            }
-            else
-            {
-                await logEntryRepository.InsertAsync(new LogEntry()
-                {
-                    Timestamp = DateTime.Now,
-                    Exception = $"Error inserting card {AddCard?.Name}",
-                    Method = "OnPost",
-                    UserName = loggedInUser?.UserName
-                });
+                TempData["Error Message"] = "Error creating small image";
+                return Page();
             }
 
-            var optimizedImagePath = await CreateSmallImage(card, AddCard.Image, 600, 850, "medium");
-            if (optimizedImagePath != null && addedCard != null)
+            var addedStandardSuccess = await CreateStandardizedImage(card, AddCard.Image, newId);
+            if (!addedStandardSuccess)
             {
-                var cardImageOptimized = new CardImage()
-                {
-                    CardImageTypeId = 4,
-                    ImageUrl = optimizedImagePath,
-                    CardId = addedCard.Id
-                };
-                cardRepository.AddCardImage(cardImageOptimized);
-            }
-            else
-            {
-                await logEntryRepository.InsertAsync(new LogEntry()
-                {
-                    Timestamp = DateTime.Now,
-                    Exception = $"Error inserting card {AddCard?.Name}",
-                    Method = "OnPost",
-                    UserName = loggedInUser?.UserName
-                });
+                TempData["Error Message"] = "Error creating standardized image";
+                return Page();
             }
 
             return RedirectToPage("/CardManage/Index");
         }
 
-
-        private async Task<string> CreateSmallImage(Card card, IFormFile file, int maxWidth, int maxHeight, string size)
+        private async Task<bool> CreateSmallImage(Card card, IFormFile file, Guid guid)
         {
-            if (file == null || file.Length == 0)
-                throw new ArgumentException("File is empty or null");
-
-            if (maxWidth <= 0 || maxHeight <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(maxWidth), "Image dimensions must be positive.");
-
-            var uploadsFolder = config.AppData.ImagePath;
-            var outputFolder = Path.Combine(
-                uploadsFolder, "generated", size);
-
-            Directory.CreateDirectory(outputFolder);
-
-            await using var inputStream = file.OpenReadStream();
-            using var bitmap = SKBitmap.Decode(inputStream);
-
-            if (bitmap == null)
-                throw new ArgumentException("Invalid or unsupported image.");
-
-            // Calculate dimensions while preserving the aspect ratio.
-            var scale = Math.Min(
-                (double)maxWidth / bitmap.Width,
-                (double)maxHeight / bitmap.Height);
-
-            // Don't enlarge images that are already smaller.
-            scale = Math.Min(scale, 1.0);
-
-            var width = Math.Max(1, (int)Math.Round(bitmap.Width * scale));
-            var height = Math.Max(1, (int)Math.Round(bitmap.Height * scale));
-
-            using var resized = bitmap.Resize(
-                new SKImageInfo(width, height),
-                new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None))
-                ?? throw new InvalidOperationException("Image resize failed.");
-
-            using var image = SKImage.FromBitmap(resized);
-            using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
-
-            var uniqueFileName =
-                $"{card.Name.Replace(" ", "_")}.png";
-
-            var filePath = Path.Combine(outputFolder, uniqueFileName);
-
-            await using (var outputStream = new FileStream(
-                filePath, FileMode.Create, FileAccess.Write, FileShare.None))
+            var size = CardImageTypeEnum.Small;
+            var path = await imageHandler.CreateResizedImage(file, size, guid);
+            if (path != null)
             {
-                encoded.SaveTo(outputStream);
+                var cardImageOptimized = new CardImage()
+                {
+                    CardImageTypeId = (int)CardImageTypeEnum.Small,
+                    ImageUrl = path,
+                    CardId = card.Id
+                };
+                return cardRepository.AddCardImage(cardImageOptimized);
             }
+            else
+            {
+                await logEntryRepository.InsertAsync(new LogEntry()
+                {
+                    Timestamp = DateTime.Now,
+                    Exception = $"Error inserting {size} card {card?.Name}",
+                    Method = "OnPost",
+                    UserName = LoggedInUser?.UserName
+                });
+                return false;
+            }
+        }
 
-            return $"generated/{size}/{uniqueFileName}";
+        private async Task<bool> CreateStandardizedImage(Card card, IFormFile file, Guid guid)
+        {
+            var size = CardImageTypeEnum.Regular;
+            var path = await imageHandler.CreateResizedImage(file, size, guid);
+            if (path != null)
+            {
+                var cardImageOptimized = new CardImage()
+                {
+                    CardImageTypeId = (int)size,
+                    ImageUrl = path,
+                    CardId = card.Id
+                };
+                return cardRepository.AddCardImage(cardImageOptimized);
+            }
+            else
+            {
+                await logEntryRepository.InsertAsync(new LogEntry()
+                {
+                    Timestamp = DateTime.Now,
+                    Exception = $"Error inserting {size} card {AddCard?.Name}",
+                    Method = "OnPost",
+                    UserName = LoggedInUser?.UserName
+                });
+                return false;
+            }
         }
     }
 
