@@ -1,14 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using CornDome.Common.Repository;
+using Microsoft.EntityFrameworkCore;
 
 namespace CornDome.Repository.Main
 {
-    public interface IAppFlagRepository
-    {
-        List<AppFlag> GetAll();
-        void Update(AppFlag flag);
-        bool IsActive(string name);
-    }
-
     public class AppFlagRepository(MainContext context) : IAppFlagRepository
     {
         public List<AppFlag> GetAll()

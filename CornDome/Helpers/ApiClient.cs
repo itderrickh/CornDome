@@ -1,8 +1,9 @@
-﻿using CornDome.Repository.Discord;
+﻿using CornDome.Common;
+using CornDome.Repository.Discord;
 
 namespace CornDome.Helpers
 {
-    public class ApiClient(HttpClient httpClient, Config config) : IApiClient
+    public class ApiClient(HttpClient httpClient, CardDweebConfiguration config) : IApiClient
     {
         public DiscordConfiguration GetDiscordConfiguration()
         {

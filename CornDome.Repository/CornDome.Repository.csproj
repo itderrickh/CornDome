@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\CornDome.Common\CornDome.Common.csproj" />
     <ProjectReference Include="..\CornDome.Models\CornDome.Models.csproj" />
   </ItemGroup>
 

@@ -1,8 +1,8 @@
 
-using CornDome.Helpers;
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Main;
-using CornDome.Repository.Cards;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -10,7 +10,7 @@ namespace CornDome.Pages
 {
     public class CustomCardModel(ICustomCardRepository customCardRepository, UserRoleHelper userRoleHelper) : BasePageModel
     {
-        public CustomCard? QueryCard { get; set; }
+        public CustomCard QueryCard { get; set; }
 
         public async Task<IActionResult> OnGetAsync(Guid id)
         {

@@ -1,7 +1,7 @@
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
-using CornDome.Repository.Cards;
 
 namespace CornDome.Pages
 {

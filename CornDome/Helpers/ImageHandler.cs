@@ -1,9 +1,10 @@
-﻿using CornDome.Models.Cards;
+﻿using CornDome.Common;
+using CornDome.Models.Cards;
 using SkiaSharp;
 
 namespace CornDome.Helpers
 {
-    public class ImageHandler(Config config)
+    public class ImageHandler(CardDweebConfiguration config)
     {
         public async Task<string> UploadImage(Card card, IFormFile upload)
         {

@@ -1,6 +1,6 @@
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Users;
-using CornDome.Repository.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

@@ -106,7 +106,7 @@ namespace CornDome.Repository.Cards
                     continue;
                 }
 
-                string? op = Operators.FirstOrDefault(
+                string op = Operators.FirstOrDefault(
                     o => query.AsSpan(i).StartsWith(o.AsSpan())
                 );
 

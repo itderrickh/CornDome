@@ -1,12 +1,13 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
-using CornDome.Repository.Discord;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CornDome.Pages.Play
 {
     [Authorize]
-    public class IndexModel(Config config, IDiscordRepository discordRepository) : BasePageModel
+    public class IndexModel(CardDweebConfiguration config, IDiscordRepository discordRepository) : BasePageModel
     {
         public async Task<IActionResult> OnGet()
         {

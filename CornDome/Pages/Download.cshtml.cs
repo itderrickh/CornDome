@@ -1,9 +1,9 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
 using CornDome.Models.Users;
-using CornDome.Repository.Cards;
-using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Mvc;
 using SkiaSharp;
 using System.Collections.Concurrent;
@@ -11,7 +11,7 @@ using System.Web;
 
 namespace CornDome.Pages
 {
-    public class DownloadModel(Config configuration, ICardRepository cardRepository, IDeckRepository deckRepository, ICustomCardRepository customCardRepository) : BasePageModel
+    public class DownloadModel(CardDweebConfiguration configuration, ICardRepository cardRepository, IDeckRepository deckRepository, ICustomCardRepository customCardRepository) : BasePageModel
     {
         [BindProperty(Name = "id", SupportsGet = true)]
         public int? DeckId { get; set; }
@@ -22,7 +22,7 @@ namespace CornDome.Pages
         [BindProperty(Name = "deck", SupportsGet = true)]
         public string NonGZDeck { get; set; }
 
-        private readonly Config config = configuration;
+        private readonly CardDweebConfiguration config = configuration;
         public IEnumerable<Card> Cards { get; set; }
         public IEnumerable<CustomCard> CustomCards { get; set; }
         public QueryDeck QueryDeck { get; set; } = null;

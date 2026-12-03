@@ -1,18 +1,9 @@
-﻿using CornDome.Models.Users;
+﻿using CornDome.Common.Repository;
+using CornDome.Models.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace CornDome.Repository.Users
 {
-    public interface IRoleRepository
-    {
-        Task<bool> CreateRole(Role role);
-        Task<bool> UpdateRole(Role role);
-        Task<bool> DeleteRole(Role role);
-        Task<Role> FindById(int id);
-        Task<Role> FindByName(string roleName);
-        Task<IEnumerable<Role>> GetAll();
-        IQueryable<Role> GetAllRolesQueryable();
-    }
     public class RoleRepository(MainContext context) : IRoleRepository
     {        
         public async Task<bool> CreateRole(Role role)

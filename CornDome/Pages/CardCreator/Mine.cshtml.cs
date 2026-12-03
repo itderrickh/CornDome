@@ -1,6 +1,7 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Main;
-using CornDome.Repository.Cards;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -8,7 +9,7 @@ using System.Security.Claims;
 namespace CornDome.Pages.CardCreator
 {
     [Authorize]
-    public class MineModel(ICustomCardRepository customCardRepository, Config configuration, ILogger<MineModel> logger) : BasePageModel
+    public class MineModel(ICustomCardRepository customCardRepository, CardDweebConfiguration configuration, ILogger<MineModel> logger) : BasePageModel
     {
         public List<CustomCard> Cards { get; set; } = new();
         public int FreeCustomCardLimit = 10;

@@ -1,4 +1,9 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
+using CornDome.Common.Stores;
 using CornDome.Helpers;
+using CornDome.Middleware;
+using CornDome.Models.Patreon;
 using CornDome.Models.Users;
 using CornDome.Repository;
 using CornDome.Repository.Cards;
@@ -7,7 +12,6 @@ using CornDome.Repository.Main;
 using CornDome.Repository.Patreon;
 using CornDome.Repository.Tournaments;
 using CornDome.Repository.Users;
-using CornDome.Stores;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -160,8 +164,10 @@ namespace CornDome
             
             // Add services to the container.
             builder.Services.AddRazorPages();
-            builder.Services.AddSingleton<Config>();
-            builder.Services.AddControllers();
+            builder.Services.AddSingleton<CardDweebConfiguration>();
+            builder.Services
+                .AddControllers()
+                .AddApplicationPart(typeof(Api.Controllers.StatusController).Assembly);
 
             var keyFolder = builder.Environment.IsDevelopment()
                 ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppConstants.APP_NAME, DATA_PROTECTION_KEYS_WINDOWS)

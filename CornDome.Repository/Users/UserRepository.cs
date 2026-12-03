@@ -1,22 +1,9 @@
-﻿using CornDome.Models.Users;
+﻿using CornDome.Common.Repository;
+using CornDome.Models.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace CornDome.Repository.Users
 {
-    public interface IUserRepository
-    {
-        Task<bool> DeleteUser(int id);
-        Task<User> GetUserByEmail(string email);
-        Task<bool> UpdateUser(User user);
-        Task<bool> CreateUser(User user);
-        Task<User> GetUserById(int id);
-        Task<User> GetUserByUsername(string username);
-        Task<IEnumerable<User>> GetAll();
-        Task<bool> LoginSuccess(User user);
-        Task<List<User>> GetByIds(int[] ids);
-        Task<List<User>> GetPatreonSupporters(string[] patreonRoles);
-    }
-
     public class UserRepository(MainContext context) : IUserRepository
     {
         public async Task<User> GetUserByEmail(string email)
@@ -167,7 +154,7 @@ namespace CornDome.Repository.Users
                 await context.SaveChangesAsync();
                 return true;
             }
-            catch (Exception ex)
+            catch
             {
                 return false;
             }

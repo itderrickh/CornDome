@@ -1,4 +1,5 @@
 ﻿
+using CornDome.Models.Patreon;
 using CornDome.Models.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;

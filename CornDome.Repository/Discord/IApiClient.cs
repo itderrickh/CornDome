@@ -1,4 +1,6 @@
-﻿namespace CornDome.Repository.Discord
+﻿using CornDome.Common;
+
+namespace CornDome.Repository.Discord
 {
     public interface IApiClient
     {

@@ -1,5 +1,6 @@
-﻿using CornDome.Models.Users;
-using CornDome.Repository.Users;
+﻿using CornDome.Common;
+using CornDome.Common.Repository;
+using CornDome.Models.Users;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
 
@@ -7,7 +8,7 @@ namespace CornDome.Models
 {
     public abstract class BasePageModel : PageModel
     {
-        private Config Config => HttpContext.RequestServices.GetRequiredService<Config>();
+        private CardDweebConfiguration Config => HttpContext.RequestServices.GetRequiredService<CardDweebConfiguration>();
         private IUserRepository UserRepository => HttpContext.RequestServices.GetRequiredService<IUserRepository>();
         public string BaseUrl => Config.BaseUrl;
 

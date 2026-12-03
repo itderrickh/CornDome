@@ -1,5 +1,5 @@
+using CornDome.Common.Repository;
 using CornDome.Models;
-using CornDome.Repository.Discord;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 

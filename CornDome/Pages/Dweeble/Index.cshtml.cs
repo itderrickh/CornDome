@@ -1,8 +1,7 @@
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Main;
 using CornDome.Models.Main.DailyCard;
-using CornDome.Repository.Cards;
-using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -339,8 +338,8 @@ namespace CornDome.Pages.Dweeble
 
         public class GuessRequest
         {
-            public string? Key { get; set; }
-            public string? Value { get; set; }
+            public string Key { get; set; }
+            public string Value { get; set; }
         }
     }
 }

@@ -1,9 +1,8 @@
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
 using CornDome.Models.Users;
-using CornDome.Repository.Cards;
-using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CornDome.Pages

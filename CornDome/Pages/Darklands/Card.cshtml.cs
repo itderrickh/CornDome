@@ -1,7 +1,7 @@
+using CornDome.Common.Repository;
 using CornDome.Helpers;
 using CornDome.Models;
 using CornDome.Models.Cards;
-using CornDome.Repository.Cards;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CornDome.Pages.Darklands

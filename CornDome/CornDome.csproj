@@ -32,6 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\CornDome.Api\CornDome.Api.csproj" />
     <ProjectReference Include="..\CornDome.Models\CornDome.Models.csproj" />
     <ProjectReference Include="..\CornDome.Repository\CornDome.Repository.csproj" />
   </ItemGroup>

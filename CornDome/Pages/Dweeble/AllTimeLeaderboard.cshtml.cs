@@ -1,8 +1,7 @@
 
+using CornDome.Common.Repository;
 using CornDome.Helpers;
 using CornDome.Models;
-using CornDome.Repository.Main;
-using CornDome.Repository.Users;
 using System.Security.Claims;
 
 namespace CornDome.Pages.Dweeble
@@ -10,7 +9,7 @@ namespace CornDome.Pages.Dweeble
     public class AllTimeLeaderboardModel(IGameRepository gameRepository, IUserRepository userRepository) : BasePageModel
     {
         public List<AllTimeEntry> Players { get; set; } = [];
-        public AllTimeEntry? CurrentPlayer { get; set; }
+        public AllTimeEntry CurrentPlayer { get; set; }
         public List<MonthlyLeaderboard> MonthlyLeaderboards { get; set; } = [];
 
         public int TotalPlayers { get; set; }

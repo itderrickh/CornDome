@@ -1,78 +1,15 @@
 ﻿
+using CornDome.Common.Repository;
+using CornDome.Models.Patreon;
 using CornDome.Models.Users;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System.Net.Http.Headers;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace CornDome.Repository.Patreon
 {
-    public class PatreonOptions
-    {
-        public string ClientId { get; set; } = "";
-        public string ClientSecret { get; set; } = "";
-        public string RedirectUri { get; set; } = "";
-        public string CampaignId { get; set; } = "";
-
-        public Dictionary<string, string> TierRoles { get; set; } = [];
-    }
-
-    public class PatreonTokenResponse
-    {
-        [JsonPropertyName("access_token")]
-        public string AccessToken { get; set; } = "";
-
-        [JsonPropertyName("refresh_token")]
-        public string RefreshToken { get; set; } = "";
-
-        [JsonPropertyName("expires_in")]
-        public int ExpiresIn { get; set; }
-
-        [JsonPropertyName("token_type")]
-        public string TokenType { get; set; } = "";
-    }
-
-    public class PatreonResource
-    {
-        [JsonPropertyName("id")]
-        public string Id { get; set; } = "";
-
-        [JsonPropertyName("type")]
-        public string Type { get; set; } = "";
-
-        [JsonPropertyName("attributes")]
-        public Dictionary<string, JsonElement> Attributes { get; set; } = [];
-
-        [JsonPropertyName("relationships")]
-        public Dictionary<string, PatreonRelationship> Relationships { get; set; } = [];
-    }
-
-    public class PatreonRelationship
-    {
-        [JsonPropertyName("data")]
-        public JsonElement Data { get; set; }
-    }
-
-    public class PatreonIdentityResponse
-    {
-        [JsonPropertyName("data")]
-        public PatreonResource Data { get; set; } = new();
-
-        [JsonPropertyName("included")]
-        public List<PatreonResource> Included { get; set; } = [];
-    }
-
-    public interface IPatreonRepository
-    {
-        string GetAuthorizationUrl(string state);
-        Task<PatreonTokenResponse> ExchangeCodeAsync(string code);
-        Task<PatreonIdentityResponse> GetIdentityAsync(string accessToken);
-        Task<PatreonTokenResponse> RefreshTokenAsync(string refreshToken);
-        Task<PatreonConnection> GetUserConnection(int userId);
-    }
-
     public class PatreonRepository(MainContext mainContext, HttpClient httpClient, IOptions<PatreonOptions> options) : IPatreonRepository
     {
         private const string AuthorizationEndpoint =
@@ -94,7 +31,7 @@ namespace CornDome.Repository.Patreon
 
         public string GetAuthorizationUrl(string state)
         {
-            var query = new Dictionary<string, string?>
+            var query = new Dictionary<string, string>
             {
                 ["response_type"] = "code",
                 ["client_id"] = options.Value.ClientId,
@@ -167,7 +104,7 @@ namespace CornDome.Repository.Patreon
         public async Task<PatreonIdentityResponse> GetIdentityAsync(string accessToken)
         {
             // Request membership information, campaign relationships, and entitled tiers.
-            var query = new Dictionary<string, string?>
+            var query = new Dictionary<string, string>
             {
                 ["include"] =
                     "memberships,memberships.currently_entitled_tiers,memberships.campaign",

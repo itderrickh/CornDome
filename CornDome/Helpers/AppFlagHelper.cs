@@ -1,4 +1,4 @@
-﻿using CornDome.Repository.Main;
+﻿using CornDome.Common.Repository;
 
 namespace CornDome.Helpers
 {

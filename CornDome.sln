@@ -14,6 +14,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CornDome.Repository", "CornDome.Repository\CornDome.Repository.csproj", "{7B38B6A9-D71B-445D-9037-D6C33C43AF1D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CornDome.Api", "CornDome.Api\CornDome.Api.csproj", "{6F76D3B8-D40B-4C0E-B82D-D537FBEE1CF7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CornDome.Common", "CornDome.Common\CornDome.Common.csproj", "{C7E9723A-595E-41E0-9175-604E07B3A2EB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,6 +36,14 @@ Global
 		{7B38B6A9-D71B-445D-9037-D6C33C43AF1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B38B6A9-D71B-445D-9037-D6C33C43AF1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B38B6A9-D71B-445D-9037-D6C33C43AF1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F76D3B8-D40B-4C0E-B82D-D537FBEE1CF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F76D3B8-D40B-4C0E-B82D-D537FBEE1CF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F76D3B8-D40B-4C0E-B82D-D537FBEE1CF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F76D3B8-D40B-4C0E-B82D-D537FBEE1CF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7E9723A-595E-41E0-9175-604E07B3A2EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7E9723A-595E-41E0-9175-604E07B3A2EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7E9723A-595E-41E0-9175-604E07B3A2EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7E9723A-595E-41E0-9175-604E07B3A2EB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

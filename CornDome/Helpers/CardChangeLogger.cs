@@ -1,8 +1,9 @@
-﻿using CornDome.Repository.Cards;
+﻿using CornDome.Common;
+using CornDome.Repository.Cards;
 
 namespace CornDome.Helpers
 {
-    public class CardChangeLogger(Config config) : ILogger, ICardChangeLogger
+    public class CardChangeLogger(CardDweebConfiguration config) : ILogger, ICardChangeLogger
     {
         private static readonly Lock _lock = new();
 

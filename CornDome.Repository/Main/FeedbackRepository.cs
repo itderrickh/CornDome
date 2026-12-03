@@ -1,13 +1,8 @@
-﻿using CornDome.Models.Main;
+﻿using CornDome.Common.Repository;
+using CornDome.Models.Main;
 
 namespace CornDome.Repository.Main
 {
-    public interface IFeedbackRepository
-    {
-        Task<bool> AddFeedbackAsync(FeedbackRequest feedbackRequest);
-        Task<IEnumerable<FeedbackRequest>> GetAllFeedback();
-        Task<bool> DeleteFeedback(int id);
-    }
     public class FeedbackRepository(MainContext context) : IFeedbackRepository
     {
         public async Task<bool> AddFeedbackAsync(FeedbackRequest feedbackRequest)

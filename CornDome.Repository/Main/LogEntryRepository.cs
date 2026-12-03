@@ -1,20 +1,9 @@
-﻿using CornDome.Models.Main;
+﻿using CornDome.Common.Repository;
+using CornDome.Models.Main;
 using Microsoft.EntityFrameworkCore;
 
 namespace CornDome.Repository.Main
 {
-    public interface ILogEntryRepository
-    {
-        Task InsertAsync(LogEntry log);
-        Task<PagedResult<LogEntry>> GetLogs(int page, int pageSize);
-    }
-
-    public record PagedResult<T>(
-        IEnumerable<T> Items,
-        int TotalCount,
-        int Page,
-        int PageSize);
-
     public class LogEntryRepository(MainContext context) : ILogEntryRepository
     {
         public async Task InsertAsync(LogEntry log)

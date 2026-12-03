@@ -1,4 +1,6 @@
-﻿using CornDome.Models.Users;
+﻿using CornDome.Common.Repository;
+using CornDome.Models.Patreon;
+using CornDome.Models.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -105,7 +107,7 @@ namespace CornDome.Repository.Patreon
                 .ToList();
         }
 
-        private static string? GetRelationshipId(PatreonResource resource, string relationshipName)
+        private static string GetRelationshipId(PatreonResource resource, string relationshipName)
         {
             if (!resource.Relationships.TryGetValue(relationshipName, out var relationship))
                 return null;

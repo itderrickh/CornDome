@@ -1,3 +1,4 @@
+using CornDome.Common;
 using CornDome.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -5,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace CornDome.Pages.Admin
 {
     [Authorize(Policy = "admin")]
-    public class DatabaseRestoreModel(Config config) : BasePageModel
+    public class DatabaseRestoreModel(CardDweebConfiguration config) : BasePageModel
     {
         [BindProperty]
         public IFormFile CardsDb { get; set; }

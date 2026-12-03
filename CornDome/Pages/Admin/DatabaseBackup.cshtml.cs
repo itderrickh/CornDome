@@ -1,3 +1,4 @@
+using CornDome.Common;
 using CornDome.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +7,7 @@ using System.IO.Compression;
 namespace CornDome.Pages.Admin
 {
     [Authorize(Policy = "admin")]
-    public class DatabaseBackupModel(Config config) : BasePageModel
+    public class DatabaseBackupModel(CardDweebConfiguration config) : BasePageModel
     {
         public IActionResult OnGet()
         {

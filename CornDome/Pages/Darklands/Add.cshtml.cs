@@ -1,8 +1,8 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
-using CornDome.Repository.Cards;
-using CornDome.Repository.Main;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SkiaSharp;
@@ -10,7 +10,7 @@ using SkiaSharp;
 namespace CornDome.Pages.Darklands
 {
     [Authorize(Policy = "cardManager")]
-    public class AddModel(IDarklandsCardRepository repository, ILogEntryRepository logEntryRepository, Config config) : BasePageModel
+    public class AddModel(IDarklandsCardRepository repository, ILogEntryRepository logEntryRepository, CardDweebConfiguration config) : BasePageModel
     {
         [BindProperty]
         public DarklandsCard AddCard { get; set; } = new();

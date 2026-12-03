@@ -1,8 +1,8 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Users;
-using CornDome.Repository.Cards;
-using CornDome.Repository.Users;
 
 namespace CornDome.Pages
 {

@@ -1,9 +1,8 @@
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Main;
-using CornDome.Repository.Cards;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace CornDome.Pages.Admin
 {
@@ -20,7 +19,7 @@ namespace CornDome.Pages.Admin
         public int ApprovedCount => Cards.Count(x => x.ApprovedBy > 0);
         public int RejectedCount => Cards.Count(x => x.ApprovedBy == 0);
 
-        public async Task OnGetAsync(string filter = "all", string? search = null)
+        public async Task OnGetAsync(string filter = "all", string search = null)
         {
             Filter = filter;
             Search = search ?? string.Empty;

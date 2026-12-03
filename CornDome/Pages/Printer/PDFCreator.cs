@@ -1,4 +1,5 @@
 ﻿
+using CornDome.Common;
 using CornDome.Models.Cards;
 using SkiaSharp;
 using System.Web;
@@ -40,7 +41,7 @@ namespace CornDome.Pages.Printer
         public const float PageMarginMm = 3.5f;
     }
 
-    public class PDFCreator(Config config) : ICardPdfService
+    public class PDFCreator(CardDweebConfiguration config) : ICardPdfService
     {
         // Image quality / rendering
         private static readonly SKSamplingOptions Sampling =

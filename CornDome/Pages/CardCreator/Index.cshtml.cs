@@ -1,8 +1,8 @@
 
-using CornDome.Helpers;
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Main;
-using CornDome.Repository.Cards;
 using Microsoft.AspNetCore.Mvc;
 using SkiaSharp;
 using System.Security.Claims;
@@ -20,14 +20,14 @@ namespace CornDome.Pages.CardCreator
         public int? Attack { get; set; }
         public int? Defense { get; set; }
 
-        public string? Author { get; set; }
-        public string? Artist { get; set; }
+        public string Author { get; set; }
+        public string Artist { get; set; }
         public Visibility Visibility { get; set; } = Visibility.Invisible;
 
         public string Image { get; set; } = string.Empty;
     }
 
-    public class IndexModel(ICustomCardRepository customCardRepository, Config configuration, ILogger<IndexModel> logger, UserRoleHelper userRoleHelper) : BasePageModel
+    public class IndexModel(ICustomCardRepository customCardRepository, CardDweebConfiguration configuration, ILogger<IndexModel> logger, UserRoleHelper userRoleHelper) : BasePageModel
     {
         private const int MaxImageBytes = 12 * 1024 * 1024;
         private const int MaxImageWidth = 4096;

@@ -1,4 +1,6 @@
-﻿using CornDome.Models;
+﻿using CornDome.Common;
+using CornDome.Common.Repository;
+using CornDome.Models;
 using CornDome.Models.Users;
 using CornDome.Repository.Discord;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +10,7 @@ using System.Text.Json;
 
 namespace CornDome.Pages.Play;
 
-public class CallbackModel(Config config, IDiscordRepository discordRepository, ITokenProtector tokenProtector, IHttpClientFactory httpClientFactory) : BasePageModel
+public class CallbackModel(CardDweebConfiguration config, IDiscordRepository discordRepository, ITokenProtector tokenProtector, IHttpClientFactory httpClientFactory) : BasePageModel
 {
 
     public async Task<IActionResult> OnGetAsync(string code)

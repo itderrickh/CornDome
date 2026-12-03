@@ -1,3 +1,5 @@
+using CornDome.Common;
+using CornDome.Common.Repository;
 using CornDome.Models;
 using CornDome.Models.Play;
 using CornDome.Models.Users;
@@ -15,7 +17,7 @@ namespace CornDome.Pages.Play
     }
 
     [Authorize]
-    public class BoardModel(Config config, IDiscordRepository discordRepository) : BasePageModel
+    public class BoardModel(CardDweebConfiguration config, IDiscordRepository discordRepository) : BasePageModel
     {
         public DiscordConnection DiscordConnection { get; set; }
         public bool IsUserInServer { get; set; }

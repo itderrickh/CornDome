@@ -1,4 +1,4 @@
-using CornDome.Helpers;
+using CornDome.Common;
 using CornDome.Models;
 using Microsoft.AspNetCore.Authorization;
 

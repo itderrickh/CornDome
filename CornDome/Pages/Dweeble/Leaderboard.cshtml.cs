@@ -1,7 +1,6 @@
+using CornDome.Common.Repository;
 using CornDome.Helpers;
 using CornDome.Models;
-using CornDome.Repository.Main;
-using CornDome.Repository.Users;
 using System.Security.Claims;
 
 namespace CornDome.Pages.Dweeble;
@@ -10,7 +9,7 @@ public class LeaderboardModel(IGameRepository gameRepository, IUserRepository us
 {
     public List<LeaderboardEntry> Players { get; set; } = [];
 
-    public LeaderboardEntry? CurrentPlayer { get; set; }
+    public LeaderboardEntry CurrentPlayer { get; set; }
 
     public int TotalPlayers { get; set; }
 
