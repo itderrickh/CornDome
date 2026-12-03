@@ -38,7 +38,6 @@ namespace CornDome.Pages.CardManage
             var setIds = AddCard.SetIds?.Split(',').Select(int.Parse).ToArray();
             var sets = cardRepository.GetSetsByIds(setIds);
             var card = new Card() {
-                IsCustomCard = AddCard.IsCustomCard,
                 Ability = AddCard.Ability,
                 Attack = AddCard.Attack,
                 Defense = AddCard.Defense,
@@ -144,7 +143,6 @@ namespace CornDome.Pages.CardManage
 
     public class AddCard
     {
-        public bool IsCustomCard { get; set; }
         public string Name { get; set; }
         public int TypeId { get; set; }
         public string Ability { get; set; }

@@ -16,7 +16,6 @@ public class RandomModel(ICardRepository cardRepository) : BasePageModel
     public void OnGet()
     {
         var cards = cardRepository.GetAll()
-            .Where(x => x.IsCustomCard == false)
             .Where(x => TypesToGenerate.Contains(x.TypeId)).ToList();
         var randomCard = cards[Random.Shared.Next(cards.Count)];
 

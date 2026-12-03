@@ -133,7 +133,6 @@ namespace CornDome.Repository.Cards
 
                 var before = Serialize(dbCard);
 
-                dbCard.IsCustomCard = card.IsCustomCard;
                 dbCard.Name = card.Name;
                 dbCard.TypeId = card.TypeId;
                 dbCard.Ability = card.Ability;

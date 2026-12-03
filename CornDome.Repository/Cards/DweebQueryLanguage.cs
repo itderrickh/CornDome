@@ -344,17 +344,6 @@ namespace CornDome.Repository.Cards
             DqlDefaultTerm term,
             ParameterExpression parameter)
         {
-            // Convenient shorthand.
-            if (term.Value.Equals(
-                    "custom",
-                    StringComparison.OrdinalIgnoreCase))
-            {
-                return Expression.Property(
-                    parameter,
-                    nameof(Card.IsCustomCard)
-                );
-            }
-
             return BuildStringSearch(
                 DefaultSearchFields,
                 ":",
@@ -392,13 +381,6 @@ namespace CornDome.Repository.Cards
                 case "landscape":
                     return BuildStringSearch(
                         ["landscape"], op, value, parameter);
-
-                case "custom":
-                    return BuildBoolean(
-                        nameof(Card.IsCustomCard),
-                        op,
-                        value,
-                        parameter);
 
                 case "id":
                     return BuildNumber(

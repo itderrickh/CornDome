@@ -14,13 +14,6 @@
         <img class="w-100" style="max-width: 500px;" alt="@selectedRevision.Name" src="@(Model.BaseUrl + selectedRevision.GetRegularImage)" />
     </div>
     <div class="w-50 p-4">
-        @if (Model.QueryCard.IsCustomCard)
-        {
-            <div class="card-text-section">
-                <span class="bold-label">This is a custom card made from the CardWars discord and is NOT official</span>
-            </div>
-        }
-
         <div class="card-text-section">
             <span class="bold-label">Card Type: </span><br /><span>@selectedRevision.CardType.Value</span>
         </div>

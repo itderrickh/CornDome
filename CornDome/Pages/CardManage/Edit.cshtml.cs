@@ -24,7 +24,6 @@ namespace CornDome.Pages.CardManage
             var cardFound = cardRepository.GetCard(CardId);
             EditCard = new EditCard()
             {
-                IsCustomCard = cardFound.IsCustomCard,
                 Name = cardFound.Name,
                 TypeId = cardFound.TypeId,
                 Ability = cardFound.Ability,
@@ -58,7 +57,6 @@ namespace CornDome.Pages.CardManage
 
                 card.Ability = EditCard.Ability;
                 card.Attack = EditCard.Attack;
-                card.IsCustomCard = EditCard.IsCustomCard;
                 card.TypeId = EditCard.TypeId;
                 card.Name = EditCard.Name;
                 card.Cost = EditCard.Cost;
@@ -85,7 +83,6 @@ namespace CornDome.Pages.CardManage
 
             EditCard = new EditCard()
             {
-                IsCustomCard = card.IsCustomCard,
                 Name = card.Name,
                 TypeId = card.TypeId,
                 Ability = card.Ability,
@@ -126,7 +123,6 @@ namespace CornDome.Pages.CardManage
 
     public class EditCard
     {
-        public bool IsCustomCard { get; set; }
         public string Name { get; set; }
         public int TypeId { get; set; }
         public string Ability { get; set; }

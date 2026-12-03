@@ -146,7 +146,7 @@ namespace CornDome.Repository.Main
             var latestDate = latest.Date;
             // Only select official cards.
             var eligibleCards = cardDatabaseContext.Cards
-                .Where(x => !x.IsCustomCard && x.TypeId != (int)CardTypeEnum.Landscape && x.TypeId != (int)CardTypeEnum.Hero)
+                .Where(x => x.TypeId != (int)CardTypeEnum.Landscape && x.TypeId != (int)CardTypeEnum.Hero)
                 .ToList();
             var shuffledItems = eligibleCards.OrderBy(x => random.Next()).ToList();
 
@@ -184,7 +184,7 @@ namespace CornDome.Repository.Main
 
             // Only select official cards.
             var eligibleCards = cardDatabaseContext.Cards
-                .Where(x => !x.IsCustomCard && x.TypeId != (int)CardTypeEnum.Landscape && x.TypeId != (int)CardTypeEnum.Hero);
+                .Where(x => x.TypeId != (int)CardTypeEnum.Landscape && x.TypeId != (int)CardTypeEnum.Hero);
 
             var count = await eligibleCards.CountAsync();
 
