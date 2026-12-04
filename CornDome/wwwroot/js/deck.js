@@ -45,6 +45,7 @@ function getDeckContent() {
 
 // Shared API save function
 async function saveDeckChanges(values = {}) {
+    const errorBox = document.getElementById('apiError');
     const params = new URLSearchParams(window.location.search);
     const deckId = params.get("id");
 
@@ -83,16 +84,28 @@ async function saveDeckChanges(values = {}) {
         const result = await response.json();
 
         if (!response.ok) {
+            const list = document.getElementById('apiErrorList');
+            list.innerHTML = '';
+
             let message = result.title || "Something went wrong.";
 
             if (result.errors) {
-                message += "\n" + Object.entries(result.errors)
-                    .flatMap(([field, messages]) =>
-                        messages.map(msg => `${field}: ${msg}`)
-                    ).join("\n");
+                for (const [field, messages] of Object.entries(result.errors)) {
+                    for (const msg of messages) {
+                        const li = document.createElement('li');
+
+                        const strong = document.createElement('strong');
+                        strong.textContent = field + ': ';
+
+                        li.appendChild(strong);
+                        li.appendChild(document.createTextNode(msg));
+
+                        list.appendChild(li);
+                    }
+                }
             }
 
-            throw new Error(message);
+            errorBox.classList.remove('d-none');
         }
 
         return result;
@@ -112,7 +125,7 @@ document.getElementById("saveDatabaseButton").onclick = async function () {
 
     button.disabled = false;
 
-    if (result) {
+    if (result.ok) {
         alert(result.message);
 
         const modalElement = document.getElementById("saveModal");
@@ -285,3 +298,8 @@ if (visibilityButton) {
         });
     });
 }
+
+const closeSaveModalButton = document.getElementById("closeSaveModalButton");
+closeSaveModalButton.onclick = () => {
+    document.getElementById('apiError').classList.add('d-none');
+};
