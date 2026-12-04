@@ -1,18 +1,15 @@
-using CornDome.Common;
 using CornDome.Common.Repository;
 using CornDome.Helpers;
 using CornDome.Models;
 using CornDome.Models.Cards;
 using CornDome.Models.Main;
-using CornDome.Pages.CardManage;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SkiaSharp;
 
 namespace CornDome.Pages.Darklands
 {
     [Authorize(Policy = "cardManager")]
-    public class EditModel(IDarklandsCardRepository repository, ILogEntryRepository logEntryRepository, CardDweebConfiguration config, ImageHandler imageHandler) : BasePageModel
+    public class EditModel(IDarklandsCardRepository repository, ILogEntryRepository logEntryRepository, ImageHandler imageHandler) : BasePageModel
     {
         [BindProperty]
         public int CardId { get; set; }
