@@ -15,13 +15,13 @@ namespace CornDome.Models.Users
         [Required]
         public string PatreonUserId { get; set; } = "";
 
-        public string? PatreonMemberId { get; set; }
+        public string PatreonMemberId { get; set; }
 
-        public string? CurrentTierId { get; set; }
+        public string CurrentTierId { get; set; }
 
-        public string? AccessToken { get; set; }
+        public string AccessToken { get; set; }
 
-        public string? RefreshToken { get; set; }
+        public string RefreshToken { get; set; }
 
         public DateTime TokenExpiresAt { get; set; }
 

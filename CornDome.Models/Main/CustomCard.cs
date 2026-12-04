@@ -19,10 +19,10 @@ namespace CornDome.Models.Main
         public int? Attack { get; set; }
         public int? Defense { get; set; }
 
-        public string? Author { get; set; }
-        public string? Artist { get; set; }
+        public string Author { get; set; }
+        public string Artist { get; set; }
 
-        public string? ImageUrl { get; set; }
+        public string ImageUrl { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
@@ -30,7 +30,7 @@ namespace CornDome.Models.Main
         public int? ApprovedBy { get; set; }
 
         public virtual User User { get; set; }
-        public virtual User? Approver { get; set; }
+        public virtual User Approver { get; set; }
     }
 
     public enum Visibility
