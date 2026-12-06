@@ -34,7 +34,7 @@ public class DailyCardGame
     public bool IsNameComplete(string name)
     {
         return name.All(c =>
-            !char.IsLetter(c) ||
+            !IsInCharacters(c) ||
             GuessedLetters.Contains(
                 char.ToUpperInvariant(c)
             )
@@ -56,6 +56,11 @@ public class DailyCardGame
             attributes.Add(attribute);
 
         GuessedAttributes = string.Join(",", attributes);
+    }
+
+    private static bool IsInCharacters(char s)
+    {
+        return "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".Contains(s.ToString(), StringComparison.CurrentCultureIgnoreCase);
     }
 
     public void FinishGame(bool won)

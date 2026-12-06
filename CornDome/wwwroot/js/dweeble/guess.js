@@ -67,6 +67,8 @@
         document.getElementById("nameDisplay").textContent =
             state.namePattern;
 
+        document.getElementById("cardNameGuess").maxLength = state.namePattern.length;
+
         document.getElementById("abilityDisplay").textContent =
             state.abilityPattern;
 
