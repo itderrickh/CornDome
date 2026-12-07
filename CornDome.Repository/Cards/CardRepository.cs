@@ -110,6 +110,7 @@ namespace CornDome.Repository.Cards
                 dbCard.Attack = card.Attack;
                 dbCard.Defense = card.Defense;
                 dbCard.Rulings = card.Rulings;
+                dbCard.FlavorText = card.FlavorText;
 
                 NormalizeCardProperties(dbCard);
 

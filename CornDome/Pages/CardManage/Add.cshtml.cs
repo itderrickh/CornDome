@@ -43,7 +43,8 @@ namespace CornDome.Pages.CardManage
                 TypeId = AddCard.TypeId,
                 LandscapeId = AddCard.LandscapeId,
                 Cost = AddCard.Cost,
-                Name = AddCard.Name
+                Name = AddCard.Name,
+                FlavorText = AddCard.FlavorText,
             };
 
             var addedCard = cardRepository.AddCard(card);
@@ -151,5 +152,6 @@ namespace CornDome.Pages.CardManage
         public int? Defense { get; set; }
         public IFormFile Image { get; set; }
         public string ImageUrl { get; set; }
+        public string FlavorText { get; set; }
     }
 }

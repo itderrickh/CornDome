@@ -64,6 +64,7 @@ namespace CornDome.Pages.CardManage
                 card.LandscapeId = EditCard.LandscapeId;
                 card.CardSets = setsToUpdate;
                 card.Rulings = EditCard.Rulings;
+                card.FlavorText = EditCard.FlavorText;
 
                 isSuccess = cardRepository.UpdateCard(card);
             }
@@ -137,5 +138,6 @@ namespace CornDome.Pages.CardManage
         public string ImageUrl { get; set; }
         public int Id { get; set; }
         public string Rulings { get; set; }
+        public string FlavorText { get; set; }
     }
 }

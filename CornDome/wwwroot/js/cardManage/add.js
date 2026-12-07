@@ -1,6 +1,6 @@
 ﻿var availableFields = {
     all: ['abilityField', 'setField', 'costField', 'attackField', 'defenseField', 'landscapeField'],
-    creature: ['abilityField', 'setField', 'costField', 'attackField', 'defenseField', 'landscapeField'],
+    creature: ['abilityField', 'setField', 'costField', 'attackField', 'defenseField', 'landscapeField', 'flavorTextField'],
     spell: ['abilityField', 'setField', 'costField', 'landscapeField'],
     building: ['abilityField', 'setField', 'costField', 'landscapeField'],
     hero: ['abilityField', 'setField'],

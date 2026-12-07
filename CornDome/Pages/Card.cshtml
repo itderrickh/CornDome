@@ -80,6 +80,13 @@ else
                 </div>
             }
 
+            @if (!string.IsNullOrEmpty(selectedRevision.FlavorText))
+            {
+                <div class="card-text-section">
+                    <span class="bold-label">Flavor Text: </span><br /> selectedRevision.FlavorText
+                </div>
+            }
+
             @if (!string.IsNullOrEmpty(selectedRevision.Rulings))
             {
                 <div class="card-text-section">
