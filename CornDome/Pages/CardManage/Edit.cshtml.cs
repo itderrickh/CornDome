@@ -33,6 +33,7 @@ namespace CornDome.Pages.CardManage
                 Defense = cardFound.Defense,
                 Id = cardFound.Id,
                 Rulings = cardFound.Rulings,
+                FlavorText = cardFound.FlavorText,
                 CardSets = [.. cardFound.CardSets],
                 ImageUrl = cardFound.GetRegularImage
             };
