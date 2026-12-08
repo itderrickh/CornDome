@@ -19,31 +19,6 @@ namespace CornDome.Pages.Dweeble
             
         }
 
-        private bool IsSuspectedCheater()
-        {
-            var hasCookie = Request.Cookies.TryGetValue(CheaterCheckCookie, out var cookie);
-            if (hasCookie && !string.IsNullOrEmpty(cookie))
-            {
-                return cookie == "true";
-            }
-            else
-            {
-                Response.Cookies.Append(
-                    CheaterCheckCookie,
-                    "false",
-                    new CookieOptions
-                    {
-                        HttpOnly = true,
-                        Secure = Request.IsHttps,
-                        SameSite = SameSiteMode.Lax,
-                        IsEssential = true,
-                        Expires = DateTimeOffset.UtcNow.AddDays(1)
-                    }
-                );
-                return false;
-            }
-        }
-
         private async Task<string> GetPlayerKeyAsync()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -275,24 +250,6 @@ namespace CornDome.Pages.Dweeble
                         : '_'
                 ).ToArray()
             );
-
-            var cheaterAlert = !game.IsComplete && IsSuspectedCheater();
-            if (cheaterAlert)
-            {
-                await logRepository.InsertAsync(new LogEntry
-                {
-                    Timestamp = DateTime.Now,
-                    Method = "AntiCheat",
-                    Path = "/Dweeble",
-                    QueryString = "",
-                    StatusCode = StatusCodes.Status418ImATeapot,
-                    DurationMs = 0,
-                    UserName = game.PlayerKey,
-                    RemoteIp = HttpContext.Connection.RemoteIpAddress?.ToString(),
-                    UserAgent = HttpContext.Request.Headers.UserAgent.ToString(),
-                    Exception = "Possible cheater detected."
-                });
-            }
 
             if (game.IsComplete)
             {
