@@ -60,7 +60,7 @@ namespace CornDome.Pages
                     RemoteIp = HttpContext.Connection.RemoteIpAddress?.ToString(),
                     Timestamp = DateTime.UtcNow,
                     Path = "/Deck",
-                    QueryString = HttpContext.Request.QueryString?.ToString(),
+                    QueryString = HttpContext.Request.QueryString.ToString(),
                     UserAgent = HttpContext.Request.Headers.UserAgent,
                     Exception = $"Invalid input Gz: {GzDeck} Nongz: {NonGZDeck}, Id: {DeckId}, Referrer: {HttpContext.Request.Headers.Referer},\n\n {ex}"
                 });
