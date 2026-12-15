@@ -29,6 +29,7 @@ namespace CornDome.Pages.Decks
         public List<LandscapeEnum> Landscapes { get; set; } = [];
 
         public DeckGridViewModel DeckGrid { get; set; } = new();
+        public int TotalDecks { get; set; } = 0;
 
         public async Task OnGet()
         {
@@ -54,6 +55,7 @@ namespace CornDome.Pages.Decks
             }
 
             Decks = decks;
+            TotalDecks = totalDecks;
 
             DeckGrid = new DeckGridViewModel
             {
