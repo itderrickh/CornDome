@@ -45,7 +45,7 @@ namespace CornDome.Api.Controllers
             }
 
             var stopwatch = Stopwatch.StartNew();
-            (int count, List<Deck> decks) = deckRepository.GetAllVisibleDecks(string.Empty, null, offset, limit, "newest");
+            (int count, List<Deck> decks) = deckRepository.GetAllVisibleDecks(string.Empty, null, offset, limit, "newest", null);
             var serializedDecks = decks.Select(x => new SerializableDeck(x));
             stopwatch.Stop();
 

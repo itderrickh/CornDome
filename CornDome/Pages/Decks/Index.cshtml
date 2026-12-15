@@ -65,7 +65,39 @@
                 </select>
             </div>
 
-            <div class="col-12 d-flex gap-2">
+            <div class="col-12 col-md-4" id="checkbox-filter-group">
+                <label asp-for="Landscapes" class="form-label">Landscape</label>
+                <div id="checkboxes">
+                    @foreach (var landscape in Enum.GetValues<LandscapeEnum>().Where(x => x != LandscapeEnum.Rainbow))
+                    {
+                        <label>
+                            <input type="checkbox"
+                                   name="Landscapes"
+                                   class="landscape-checkbox form-check-input"
+                                   value="@landscape"
+                            @(Model.Landscapes?.Contains(landscape) == true ? "checked" : "") />
+                            @LandscapeConverter.ToString(landscape)
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label asp-for="Sort" class="form-label">
+                    Sort By
+                </label>
+
+                <select asp-for="Sort" class="form-select">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="views">Most Viewed</option>
+                    <option value="likes">Most Liked</option>
+                    <option value="comments">Most Commented</option>
+                </select>
+            </div>
+
+            <div class="col-12 gap-2" style="text-align: right;">
+                <span class="text-muted">@Model.Decks.Count decks found</span>
                 <button type="submit" class="btn btn-primary">
                     Filter
                 </button>
@@ -93,6 +125,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/decks/deckgrid.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom-checkbox.css" asp-append-version="true" />
 
     <link rel="stylesheet"
           href="~/css/carddatabase.css"

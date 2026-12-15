@@ -25,6 +25,8 @@ namespace CornDome.Pages.Decks
         public int? CardId { get; set; }
         [BindProperty(SupportsGet = true)]
         public string Sort { get; set; } = "newest";
+        [BindProperty(SupportsGet = true)]
+        public List<LandscapeEnum> Landscapes { get; set; } = [];
 
         public DeckGridViewModel DeckGrid { get; set; } = new();
 
@@ -41,7 +43,7 @@ namespace CornDome.Pages.Decks
                 PageNumber = 1;
             }
 
-            (int totalDecks, List<Deck> decks) = deckRepository.GetAllVisibleDecks(Author, CardId, PageNumber, PageSize, Sort);
+            (int totalDecks, List<Deck> decks) = deckRepository.GetAllVisibleDecks(Author, CardId, PageNumber, PageSize, Sort, Landscapes);
 
             TotalPages = (int)Math.Ceiling(
                 totalDecks / (double)PageSize);

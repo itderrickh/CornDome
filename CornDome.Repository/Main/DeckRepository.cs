@@ -1,10 +1,11 @@
 ﻿using CornDome.Common.Repository;
+using CornDome.Models.Cards;
 using CornDome.Models.Main;
 using Microsoft.EntityFrameworkCore;
 
 namespace CornDome.Repository.Main
 {
-    public class DeckRepository(MainContext mainContext) : IDeckRepository
+    public class DeckRepository(MainContext mainContext, CardDatabaseContext cardDatabaseContext) : IDeckRepository
     {
         public bool IsPublic(int deckId)
         {
@@ -108,7 +109,7 @@ namespace CornDome.Repository.Main
             };
         }
 
-        public (int count, List<Deck> decks) GetAllVisibleDecks(string authorFilter, int? cardIdFilter, int pageNumber, int pageSize, string sort)
+        public (int count, List<Deck> decks) GetAllVisibleDecks(string authorFilter, int? cardIdFilter, int pageNumber, int pageSize, string sort, List<LandscapeEnum> landscapes)
         {
             var query = mainContext.Decks
                 .Include(deck => deck.User)
@@ -129,6 +130,23 @@ namespace CornDome.Repository.Main
             if (cardIdFilter.HasValue)
             {
                 query = query.Where(deck => deck.DeckString.Contains(cardIdFilter.Value.ToString() + ":") || deck.DeckString.StartsWith(cardIdFilter.Value.ToString() + ";"));
+            }
+
+            if (landscapes?.Count > 0)
+            {
+                foreach (var landscape in landscapes.Distinct())
+                {
+                    var landscapeCardIds = cardDatabaseContext.Cards
+                        .Where(x => x.TypeId == (int)CardTypeEnum.Landscape &&
+                                    (LandscapeEnum)x.LandscapeId == landscape)
+                        .Select(x => x.Id.ToString())
+                        .ToList();
+
+                    query = query.Where(deck =>
+                        landscapeCardIds.Any(id =>
+                            deck.DeckString.Contains(";" + id + ":") ||
+                             deck.DeckString.Contains("," + id + ":")));
+                }
             }
 
             var totalDecks = query.Count();
