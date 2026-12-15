@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CornDome.Pages
 {
-    public class DeckModel(ICardRepository cardRepository, IDeckRepository deckRepository, IUserRepository userRepository, ICustomCardRepository customCardRepository) : BasePageModel
+    public class DeckModel(ICardRepository cardRepository, IDeckRepository deckRepository, IUserRepository userRepository, ICustomCardRepository customCardRepository, ILogEntryRepository logEntryRepository) : BasePageModel
     {
         public IEnumerable<Card> Cards { get; set; }
         public IEnumerable<CustomCard> CustomCards { get; set; }
@@ -43,7 +43,28 @@ namespace CornDome.Pages
             Cards = cardRepository.GetAll();
             CustomCards = await customCardRepository.GetAllPublic();
 
-            await BuildDeckFromQuery();
+            try
+            {
+                await BuildDeckFromQuery();
+            }
+            catch (FormatException ex)
+            {
+                var isLoggedIn = User.Identity.IsAuthenticated;
+                User user = isLoggedIn ? await GetUser() : null;
+
+                await logEntryRepository.InsertAsync(new LogEntry()
+                {
+                    Method = "OnGet",
+                    StatusCode = 500,
+                    UserName = user?.UserName,
+                    RemoteIp = HttpContext.Connection.RemoteIpAddress?.ToString(),
+                    Timestamp = DateTime.UtcNow,
+                    Path = "/Deck",
+                    QueryString = HttpContext.Request.QueryString?.ToString(),
+                    UserAgent = HttpContext.Request.Headers.UserAgent,
+                    Exception = $"Invalid input Gz: {GzDeck} Nongz: {NonGZDeck}, Id: {DeckId}, Referrer: {HttpContext.Request.Headers.Referer},\n\n {ex}"
+                });
+            }
         }
 
         private async Task BuildDeckFromQuery()
