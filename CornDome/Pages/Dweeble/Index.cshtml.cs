@@ -1,6 +1,5 @@
 using CornDome.Common.Repository;
 using CornDome.Models;
-using CornDome.Models.Main;
 using CornDome.Models.Main.DailyCard;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -8,10 +7,9 @@ using System.Security.Claims;
 namespace CornDome.Pages.Dweeble
 {
     [IgnoreAntiforgeryToken]
-    public class IndexModel(IGameRepository gameRepository, ICardRepository cardRepository, ILogEntryRepository logRepository) : BasePageModel
+    public class IndexModel(IGameRepository gameRepository, ICardRepository cardRepository) : BasePageModel
     {
         public int MaxMistakes = 7;
-        private string CheaterCheckCookie = "CardDweebCC";
         private string GuestCookie = "CardDweebDailyGuest";
 
         public void OnGet()

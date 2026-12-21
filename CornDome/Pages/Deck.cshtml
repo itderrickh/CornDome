@@ -235,6 +235,40 @@ else
             </div>
         </div>
     }
+    else
+    {
+        <div class="row mt-2">
+            <div class="col-md-2 col-sm-2"></div>
+            <div class="col">
+                <div class="mb-4">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="action-item tooltip-hover" data-tooltip="Save" data-bs-toggle="modal" data-bs-target="#saveModal" style="cursor: pointer;">
+                            <i class="bi bi-floppy save-icon"></i>
+                        </div>
+                    }
+                    <div class="action-item">
+                        <a asp-page="/Printer/PDF" asp-route-deck="@(Model.NonGZDeck)" asp-route-gzdeck="@(Model.GzDeck)" asp-route-id="@(Model.DeckId)" style="text-decoration: none; color: inherit;" class="tooltip-hover" data-tooltip="Print as PDF">
+                            <i class="bi bi-file-earmark-pdf" style="cursor: pointer;"></i>
+                        </a>
+                    </div>
+                    <div class="action-item">
+                        <a asp-page="Download" asp-route-deck="@(Model.NonGZDeck)" asp-route-gzdeck="@(Model.GzDeck)" asp-route-id="@(Model.DeckId)" style="text-decoration: none; color: inherit;" class="tooltip-hover" data-tooltip="Download Image">
+                            <i class="bi bi-download" style="cursor: pointer;"></i>
+                        </a>
+                    </div>
+                    <div class="action-item">
+                        <a asp-page="DeckBuilder" asp-route-deck="@(Model.NonGZDeck)" asp-route-gzdeck="@(Model.GzDeck)" asp-route-id="@(Model.DeckId)" style="text-decoration: none; color: inherit;">
+                            <i class="bi bi-arrow-right" style="cursor: pointer;"></i> Deck Builder
+                        </a>
+                    </div>
+                    <div class="action-item">
+                        <a asp-page="Goldfish" asp-route-deck="@(Model.NonGZDeck)" asp-route-gzdeck="@(Model.GzDeck)" asp-route-id="@(Model.DeckId)" style="color: inherit; text-decoration: none;">🐟 Try It Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 
     <div class="row">
         <div class="col-md-2 col-sm-2">
