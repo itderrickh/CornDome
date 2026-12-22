@@ -82,20 +82,6 @@
                 </div>
             </div>
 
-            <div class="col-12 col-md-4">
-                <label asp-for="Sort" class="form-label">
-                    Sort By
-                </label>
-
-                <select asp-for="Sort" class="form-select">
-                    <option value="newest">Newest</option>
-                    <option value="oldest">Oldest</option>
-                    <option value="views">Most Viewed</option>
-                    <option value="likes">Most Liked</option>
-                    <option value="comments">Most Commented</option>
-                </select>
-            </div>
-
             <div class="col-12 gap-2" style="text-align: right;">
                 <span class="text-muted">@Model.TotalDecks decks found</span>
                 <button type="submit" class="btn btn-primary">
