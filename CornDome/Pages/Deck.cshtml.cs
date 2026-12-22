@@ -62,7 +62,7 @@ namespace CornDome.Pages
                     Path = "/Deck",
                     QueryString = HttpContext.Request.QueryString.ToString(),
                     UserAgent = HttpContext.Request.Headers.UserAgent,
-                    Exception = $"Invalid input Gz: {GzDeck} Nongz: {NonGZDeck}, Id: {DeckId}, Referrer: {HttpContext.Request.Headers.Referer},\n\n {ex}"
+                    Exception = $"Invalid input Gz: {GzDeck} Nongz: {NonGZDeck}, Id: {DeckId}, Referer: {HttpContext.Request.Headers.Referer}, Origin: {HttpContext.Request.Headers.Origin}\n\n {ex}"
                 });
             }
         }
