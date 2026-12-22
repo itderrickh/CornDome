@@ -153,6 +153,24 @@ namespace CornDome.Api.Controllers
                     if (!isSuccess)
                         whereDidIFail += "Saving a deck from someone else;";
                 }
+                // We could not find the deck in the DB. Try saving as new
+                else
+                {
+                    isSuccess = deckRepository.AddDeck(new Deck()
+                    {
+                        Created = DateTime.Now,
+                        DeckString = request.DeckContent,
+                        DeckName = request.DeckName,
+                        Description = request.Description,
+                        IconCardId = request.IconId,
+                        Modified = DateTime.Now,
+                        UserId = loggedInUser.Id,
+                        Visibility = request.Visibility
+                    });
+
+                    if (!isSuccess)
+                        whereDidIFail += "Saving from a deck that doesn't exist anymore;";
+                }
             }
             else
             {
