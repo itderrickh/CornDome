@@ -47,7 +47,7 @@ namespace CornDome.Pages
             {
                 await BuildDeckFromQuery();
             }
-            catch (FormatException ex)
+            catch (Exception ex)
             {
                 var isLoggedIn = User.Identity.IsAuthenticated;
                 User user = isLoggedIn ? await GetUser() : null;
